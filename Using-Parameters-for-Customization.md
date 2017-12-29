@@ -11,8 +11,9 @@ description: How to add parameters
 version: 0.2
 changes:
   - Added input parameters
-Parameters Definition
 ````
+
+## Parameters Definition
 
 >Parameters are optional but essential for designing flexible and reusable templates
 
@@ -33,14 +34,16 @@ environments:
     greeting: "Hello ${name}!" # parameter value can reference other parameters
 ````
 **Notes:**
-1. To improve usability always try to provide sensible default values for defined variables. This way the user/client does not have to specify the value, unless he/she wants to overwrite the default. foo variable with default value bar is a example of that.  
-2. Variable values can reference other variable values using `${otherVarName}`. Example of that is greeting variable using name.  
+
+1. To improve usability always try to provide sensible default values for defined variables. This way the user/client does not have to specify the value, unless he/she wants to overwrite the default. foo variable with default value bar is a example of that.
+2. Variable values can reference other variable values using `${otherVarName}`. Example of that is greeting variable using name.
 3. If the default value is not possible and you want the user to provide the value at the template execution time then the variable value must use special value of `${}`
 
 ## Applying Template with Parameters
 
 Run `ant up` command again to re import and execute the template:
-````
+
+```bash
 [user@linuxbox tutorial]$ ant up
 ...
  
@@ -49,7 +52,7 @@ BUILD FAILED
 /home/user/Tutorial/tutorial/antcc/lib/sagenv.xml:88: The following error occurred while executing this line:
 /home/user/Tutorial/tutorial/antcc/lib/sagenv.xml:76: The following error occurred while executing this line:
 /home/user/Tutorial/tutorial/antcc/lib/sagenv.xml:138: Job execution failed with 'ERROR' status: [SPMCOME0007] Un-handled internal server error. There are unresolved variables in the provided properties: [name, greeting] >> RuntimeException: There are unresolved variables in the provided properties: [name, greeting]
-````
+```
 
 The error indicates the names of the variables that could not be resolved: both name and greeting. To resolve this problem you need to provide either both variable values or if you know that you really need to provide only name and the greeting default value will allow to resolve it using name, you can provide only name.
 
@@ -60,7 +63,8 @@ name=foo
 ````
 
 Re execute the template and see the successful output.
-````
+
+```bash
 [user@linuxbox tutorial]$ ant up
 Buildfile: /home/user/Tutorial/tutorial/build.xml
  
@@ -76,19 +80,21 @@ _jobresult:
  
 BUILD SUCCESSFUL
 Total time: 3 seconds
-````
+```
 
 If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
-````
+
+```bash
 [user@linuxbox tutorial]$ git checkout stage-02a -f
 Switched to branch 'stage-02a'
-````
+```
 
 ## Environment Types
 
 It is often makes sense to have different defaults for different environment types. An environment type is just a concepts that is easy to understand if you take **dev**, **test** and **production** environment types, but you can come up with different or other types of environments in your design. Command Central allows you to control variables definition and resolution based on specified environment type. This is how it works.
 
 Open `templates/tutorial/template.yaml` in the editor and add additional `dev` and `test` environment types with new variables as shown below.
+
 ````
 alias: tutorial
 description: How to add parameters
@@ -125,10 +131,11 @@ name=foo
 #name=bar
 ````
 
-When no environment.type variable is present, its default value default will be taken. If you want to choose a separate environment, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variable will be resolved. 
+When no environment.type variable is present, its default value default will be taken. If you want to choose a separate environment, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variable will be resolved.
 
 Upload and trigger the template by running ant up. If the variables are not resolved correctly regarding the `environment.type`, the run will fail with a similar message.
-````
+
+```bash
 [user@linuxbox tutorial]$ ant up
 Buildfile: /home/user/Tutorial/tutorial/build.xml
  
@@ -139,7 +146,7 @@ BUILD FAILED
 /home/user/Tutorial/tutorial/antcc/lib/sagenv.xml:138: Job execution failed with 'ERROR' status: [SPMCOME0007] Un-handled internal server error. There are unresolved variables in the provided properties: [name, greeting, hello] >> RuntimeException: There are unresolved variables in the provided properties: [name, greeting, hello]
  
 Total time: 3 seconds
-````
+```
 
 Experiment with the different `environment.type` values and rerun the template with ant up. 
 
@@ -149,39 +156,40 @@ Experiment with the different `environment.type` values and rerun the template w
 2. Specialized environment type can add new variables with default or no default values
 3. All default section variables are still available for specialized environment type
 
-_Refer to Command Central Documentation for more details on parameters resolution logic - http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_environments.html%23_
+_Refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_environments.html%23) for more details on parameters resolution logic._
 
 If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
-````
+
+```bash
 [user@linuxbox tutorial]$ git checkout stage-02b -f
 Switched to branch 'stage-02b'
-````
+```
 
 ## Environment Instance Configuration
 
-Specifying parameters on the command line is useful only for development for quick testing, but generally you want to capture your environment instance configuration input parameters into another file that can be placed under version control, or generated from another system, etc.
-
-Command Central allows specifying input parameters in a .properties file format and pass the properties file name as the input to the apply template command
+Generally you want to capture your environment instance configuration input parameters into another file that can be placed under version control.
 
 1. Under the environment folder create a new subfolder called test1 and then an env.properties file inside. Copy the following lines of the `environment/default/env.properties` under the `environment.type=test`
 
-````    
+```
     #test
     environment.type=test
     hello=foo1
     name=bar1
-````
+```
 
 2. Create a subfolder **test2** and another `env.properties` with the following content:
-````
+
+```
     #test
     environment.type=test
     hello=foo2
     name=bar2
-````
+```
 
 3. Apply template to provision environment instances 'test1' and 'test2' using their instance configuration files:
-````
+
+```bash
     [user@linuxbox tutorial]$ ant up -Denv=test1
     ...
     BUILD SUCCESSFUL
@@ -191,14 +199,14 @@ Command Central allows specifying input parameters in a .properties file format 
     ...
     BUILD SUCCESSFUL
     Total time: 3 seconds
-````
+```
 
-If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
+If you have problems achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
 
-````
+```bash
     [user@linuxbox tutorial]$ git checkout stage-02c -f
     Switched to branch 'stage-02c'
-````
+```
 
 ## Summary
 

@@ -1,35 +1,28 @@
 # Installing Products
 
-After we have a empty managed installation online we can start installing products on top. We will start with customizing SPM itself by installing specific products and plugins first.
+After we have an empty managed installation online we can start installing products on top. We will start with customizing SPM itself by installing specific product plugins first. Normally, product SPM plugins are installed automatically when a parent product is installed, but for this tutorial we'll do it explicitly.
 
 ## Repositories
 
-For the next could of stages we will be using the empower master product and fix repositories. Please see Master repository setup for details and create a master product and master fix repositories.
+To install products and fixes we will be using the Empower master product and fix repositories.
+Please see [Master repository setup](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/ta-connect_to_sag_repos.html#) for details.
 
-## Install SPM Plugins
+## Install Product SPM Plugins
 
-Normally, this is done automatically when you using the older version of the bootstrap installer(<9.9) SPM but in the tutorial we will use a newer version that bootstraps minimal SPM with no plug-ins.
+To install product plugins we need to define plugins template and apply for our management layer.
 
-To install products we need define an inline template and add this template to the list of templates to apply for our management layer.
+1. Edit `templates/tutorial/template.yaml` and add new `templates:` section with a template alias called plugins which has `products:` section.
+2. Then add one or more product plugin ids to the `products:` section. To find out product ids use Command Central Web UI Repositories view. Alternatively, you can use `sagcc` command:
 
-1. Edit `templates/tutorial/template.yaml` and add new  `templates:` section with a template alias called plugins which has `products:` section.
-2. Then add or or more products to the install set by listing each product by its `productId` as a property of `products:`. For example we want to install Update Manger product (productId = SUM) and Platform Manager Plug-Ins for Integration Server (productId = ISspm) and Universal Messaging (NUMspm).
-3. Register a product repository in empower. To find out what product ids are available for installation in our source repository use 
+```bash
+[user@linuxbox tutorial]$ sagcc list repository products content $MASTER_REPO | grep spm
+```
 
-````
-[user@linuxbox tutorial]$ sagcc list repository products content $EMPOWER_PRODUCT_REPO_NAME
-````
-    
-To find out which SPM plung-ins are available in your repository use
+This Empower repository will be used as source to install the products from.
 
-````
-[user@linuxbox tutorial]$ sagcc list repository products content $EMPOWER_PRODUCT_REPO_NAME | grep spm
-````
-
-This empower repository will be used as source to install the products from.
-
-````
 The template now looks like this:
+
+````
 alias: tutorial
 description: How to bootstrap local nodes
 version: 0.4
@@ -44,7 +37,7 @@ environments:
     install.dir:  ${}                              # SPM installation directory
     spm.port:     8192                             # SPM connection port
     spm.alias:    dev${spm.port}                   # SPM alias
-    product.repo: ${}                              # default product repo                  
+    product.repo: ${}                              # default product repo
  
 layers:                                            # LAYERS definition
   management:                                      # management layer with SPMs
@@ -75,7 +68,9 @@ provision:                                         # PROVISIONing mapping of lay
     management: ${spm.alias}                       # management layer is single node
 ````
 
-Go to the `environments/default/env.properties` and add a `product.repo=` parameter. Make sure it points to the repository you just defined. The empower product repository contains binaries for all operation systems. If using mirror repository it makes sense to have a separate one for each and every OS.
+Go to the `environments/default/env.properties` and add a `product.repo=` parameter. Make sure it points to the repository you just defined. The Empower product repository contains binaries for all operating systems. If using a mirror repository make sure it includes
+binaries for your target OS.
+
 ````
 # Defaults for windows
 # Avoid using this for windows. Bootstrap the SPM using the installer manually and then just connect to it from the composite template
@@ -95,26 +90,22 @@ product.repo=
 
 Use the values you used in your previous steps to bootstrap the nodes. Use alias of the newly created `$MASTER_REPO` for value of `product.repo`
 
+Apply the template:
 
-Re import the template and apply the template using the known `antcc` command
-````
+```bash
 [user@linuxbox tutorial]$ ant up
 ...
 BUILD SUCCESSFUL
 Total time: ....
-````
- 
-
-
->Installing SPM plug-ins normally restarts SPM which depending on the Command Central version may return ERROR status of the child template application job as on the below screenshot. The shutdown is expected and is automatically handled by Command Central with a subsequent wait and retry. Future version of Command Central may be able to handle it without reporting ERROR status at all. 
+```
 
 ## Summary
 
 Congratulations! You have installed new product on your dev8192 node. The installed products were specified by using the template section.
 
-If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
+If you have problems achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you check out will overwrite them.
 
-````
+```bash
 [user@linuxbox tutorial]$ git checkout stage-04 -f
 Switched to branch 'stage-04'
-````
+```
