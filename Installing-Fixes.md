@@ -73,11 +73,10 @@ Because of a temporary problem with the fix validation, please also add `skip.fi
 # Defaults for mac
 #cc.installer=
 #install.dir=/Users/${user.name}/dev/${spm.alias}o
- 
+
 product.repo=
 fix.repo=
- 
- 
+
 #temporary limitation to avoid fix validation.
 skip.fix.dep.validation=true
 ````
