@@ -97,6 +97,13 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
+## Experiment
+
+* Bootstrap additional local installations, e.g. dev8292 using spm.port=8292
+* Bootstrap additional local installations for an older version, e.g. 9.12 
+
+> You can download additional Command Central bootstrap installers for your desired version and target OS from the [Software AG Software Download Center on Empower](https://empower.softwareag.com/Products/DownloadProducts/sdc/default.asp) and copy them to `${CCE_HOME}/profiles/CCE/data/installers/` folder.
+
 ## Summary
 
 Congratulations! You've bootstrapped a new empty `dev8192` installation on your local machine. The installation root is what you have specified in your `env.properties` file as `install.dir` property value.
@@ -108,9 +115,3 @@ If you have problems achieving the goals of this tutorial stage, use the followi
 Switched to branch 'stage-03'
 ```
 
-## Experiment
-
-* Bootstrap additional local installations, e.g. dev8292 using spm.port=8292
-* Bootstrap additional local installations for an older version, e.g. 9.12 
-
-> You can download additional Command Central bootstrap installers for your desired version and target OS from the [Software AG Software Download Center on Empower](https://empower.softwareag.com/Products/DownloadProducts/sdc/default.asp) and copy them to `${CCE_HOME}/profiles/CCE/data/installers/` folder.
