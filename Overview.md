@@ -1,27 +1,43 @@
 # Overview
 
-This guide is designed for Command Central v10. If you have Command Central v9 upgrade it to v10 as many features described in this guide will not be available.
+This guide is designed for Command Central v10.
 
-Command Central composite templates allow organizations using Command Central to start practicing DevOps methodology where IT system management is handled in a very similar manner to the software development lifecycle and becomes part of it.
+Command Central composite templates allow organizations start practicing DevOps methodology where IT system management is handled in a very similar manner to the software development lifecycle and becomes part of it.
 
 Composite template is essentially an application that requires design, development, testing, packaging, deployment and use. It should be handled as any other source code: placed under version control system, go through development and delivery pipelines which can be automated.
 
 Composite template uses declarative language as its core but also allows to incorporate imperative aspects. The core template definition describes what the target environment should be, and not how to get to that state. The how is calculated by the Command Central based on the current state and the target state. However, the environment state can be further tuned by execution of specific custom actions at different phases of the template application. The combination of the two provides powerful framework to automate wide range of provisioning use cases.
 
 Command Central is going to provide a web-based UI tooling for composite template development, but until such tooling is available, templates can be developed using a text editor and CC CLI (command line tool).
-Composite Template Development Tutorial
 
-# Getting Ready
+## Getting Ready
 
-## Requirements
-You need Windows, Mac or Linux workstation with Internet access and credentials for SAG Software Download Center, plus 20 GB of free disk space.
+You need Windows, Mac or Linux workstation with **the Internet access** and credentials for SAG Software Download Center, plus 20 GB of free disk space.
 
+1. Install Java and Apache Ant
 
-## Docker
+To be able to use the [antcc framework](https://github.com/SoftwareAG/sagdevops-antcc) the following prerequisites must be installed:
 
->Using Docker greatly simplifies your development workflow and reduces
+* Java 1.8.x
+* Apache Ant 1.9.x
 
-Install Docker for your operating system.
+2. Install Git client and get GitHub access
 
-## GitHub access and Git client
-To follow this tutorial you will need a git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using branches in the public SoftwareAG project that can be found under https://github.com/SoftwareAG/sagdevops-template-dev-guide
+To follow this tutorial you will need a Git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using branches in the public SoftwareAG project that can be found under https://github.com/SoftwareAG/sagdevops-template-dev-guide
+
+3. Install and configure Command Central development server
+
+Setup Command Central server on your local workstation and configure it with required repositories, credentials, licenses
+to run the tutorial:
+
+```bash
+mkdir CommandCentralProjects
+git clone --recursive https://github.com/SoftwareAG/sagdevops-cc-server.git
+cd sagdevops-cc-server
+
+ant boot tuneup credentials masters updatecc licenses layers installers mirrors -Denv=tutorial
+```
+
+> NOTE: the setup process may take up to an hour
+
+For more details see [Command Central Server project](https://github.com/SoftwareAG/sagdevops-cc-server/blob/release/101oct2017/README.md)

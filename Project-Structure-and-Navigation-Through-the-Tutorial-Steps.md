@@ -1,12 +1,16 @@
-## Project Structure and Navigation Through the Tutorial Steps
+# Project Structure and Navigation Through the Tutorial Steps
 
 1. Create new project working folder, for example CommandCentralProjects. Go into the folder and checkout  the git repository https://github.com/SoftwareAG/sagdevops-template-dev-guide
 
-`git clone --recursive https://github.com/SoftwareAG/sagdevops-template-dev-guide.git .`
+```bash
+mkdir CommandCentralProjects
+git clone --recursive https://github.com/SoftwareAG/sagdevops-template-dev-guide.git
+cd sagdevops-template-dev-guide
+```
 
-2. This command will checkout the a layout of a composite template project. It looks like this
+This command will checkout the a layout of a composite template project. It looks like this
 
-````
+```
 build.xml
 antcc/
 environments/
@@ -15,29 +19,20 @@ environments/
 templates/
    tutorial/
      template.yaml
-````
+```
 
-The project is using the **antcc** library (https://github.com/SoftwareAG/sagdevops-antcc) and follows it default layout. This significantly simplifies the development of the composite templates by reducing the number of steps needed to upload, run and check the execution status of a composite template. The tutorial template can be found in `templates/${templateName}/template.yaml` file
+The project uses the **antcc** library (https://github.com/SoftwareAG/sagdevops-antcc) and follows it default layout. This significantly simplifies the development of the composite templates by reducing the number of steps needed to upload, run and check the execution status of a composite template.
 
-The `environment/${environmentName}/env.properties` file is a set of default input parameters inputs for he composite template execution.
+The tutorial template can be found in `templates/tutorial/template.yaml` file.
 
-3. Install Java and Apache Ant
+The `environment/default/env.properties` file is a set of default input parameters inputs for the composite template execution.
 
->You can skip this step if you have Docker
+2. Verify installed tools by running ant command to get short usage help from antcc library:
 
-To be able to use the **antcc** (https://github.com/SoftwareAG/sagdevops-antcc) framework the following prerequisites must be installed
-
-````
-Apache Ant 1.9.x
-Java 1.8.x
-````
-
-Verify installed tools by running ant command to get short usage help from antcc library:
-
-````
+```bash
 [user@linuxbox tutorial]$ ant -p
 Buildfile: /home/user/...
- 
+
 Main targets:
  agent      Bootstrap local SPM agent
  all        End to end automation
@@ -49,11 +44,11 @@ Main targets:
  client     Bootstrap local CC CLI tool
  help       Usage help
  ...
-````
+```
 
-4. We'll use git branches to navigate through the steps of the tutorial. After the initial checkout please execute the following command
+3. We'll use git branches to navigate through the steps of the tutorial. After the initial checkout please execute the following command
 
-````
+```bash
 [user@linuxbox tutorial]$ git branch -r
   origin/HEAD -> origin/stage-00
   origin/stage-00
@@ -69,6 +64,6 @@ Main targets:
   origin/stage-08b
   origin/stage-09a
   origin/stage-09b
-````
+```
 
 By checking out the repository you're already on `stage-00` and your project layout is set up. You can now begin your composite template development.
