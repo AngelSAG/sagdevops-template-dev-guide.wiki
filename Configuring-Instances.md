@@ -1,8 +1,6 @@
-# Configuring Instances
-
 The created instances have default out of the box configuration, other than ports and licenses that we provided. This is a good starting point, but you want to customize the configuration based on your application requirements.
 
->The best way to customize products configuration is to perform the necessary configuration on a **live runtime instance using CC Web UI** and capture it into the template.
+> The best way to customize products configuration is to perform the necessary configuration on a **live runtime instance using CC Web UI** and capture it into the template.
 
 Here is the generalized process which can be done using Command Central Web UI and CLI.
 
@@ -25,11 +23,12 @@ Here is the generalized process which can be done using Command Central Web UI a
 Let's configure Integration Server and Universal Messaging memory.
 
 1. Ensure both Integration Server and Universal Messaging instances are running. If not, start them using CC Web UI and wait until they are both up and return ONLINE status.
-2. Open Universal-Messaging-inst1 component, open Configuration tab, select Memory configuration. NOTE: if you don't see Memory configuration there, use browser refresh icon and/or refresh icon on the configuration screen.
-3. Open memory configuration details by clicking on the first column. Click Edit button and change initial and maximum size to be lower than default ones. For example: 128, 512. After saving the configuration, click the Export button to get the configuration.
-4. Include the exported configuration into the template for the given instance runtime component id, configuration type id and configuration instance id in the following form:
+2. Open IS-inst1 component Configuration tab and select [Memory](https://localhost:8091/cce/web/#rtoverview:ALL/dev8192/OSGI-IS_inst1/dev8192-OSGI-IS_inst1/1/COMMON-MEMORY) configuration. 
+NOTE: if you don't see Memory configuration there, use browser refresh icon and/or refresh icon on the configuration screen.
+3. Click Edit button and change initial and maximum size to be lower than default ones. After saving the configuration, click the **Export** button to get the configuration as YAML template fragment. 
+4. Include the exported configuration into your template for the given instance runtime component id, configuration type id and configuration instance id in the following form:
 5. Replace values for memory configuration with variables that can be set at runtime
-6. Repeat the same process for Integration Server instance memory configuration.
+6. Repeat the same process for Universal Messaging instance memory configuration.
 
 The final template with memory configuration for IS and UM instances looks like this:
 
@@ -68,8 +67,8 @@ environments:
 
 layers:                                            # LAYERS definition
   default:                                         # default repos for all layers
-    productRepo: ${repo.product}                   # product repository for this layer
-    fixRepo:     ${repo.fix}                       # fix repository for this layer
+    productRepo: ${repo.product}                   # product repository
+    fixRepo:     ${repo.fix}                       # fix repository
   management:                                      # management layer with SPMs
     templates:   [plugins]                         # templates to apply to this layer
   messaging:
@@ -84,7 +83,7 @@ templates:                                         # TEMPLATES definition
       NUMspm:                                      # Platform Manager Plug-Ins / UM
     fixes: ${spm.fixes}                            # fixes to install
   is:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
          "IntegrationServer/config/licenseKey.xml": ${is.license.key}
     products:                                      # product list to install
       integrationServer:                           # Integration Server productId
@@ -102,7 +101,7 @@ templates:                                         # TEMPLATES definition
     fixes: ${is.fixes}                             # fixes to install
 
   um:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
           "UniversalMessaging/server/templates/licence.xml": ${um.license.key}
     products:                                      # product list to install
       NUMRealmServer:                              # Universal Messaging productId
@@ -138,43 +137,35 @@ provision:                                         # PROVISIONing mapping of lay
     integration: ${spm.alias}                      # integration layer is single node
 ```
 
-Go to the `environment/default/env.properties` and customize memory configurations for your environment.
+Go to the `environment/default/env.properties` and provide values for `*.memory.*` properties to test the configuration. For the all other settings - keep the configuration values from the previous stages.
 
 ```bash
-# Defaults for windows
-#cc.installer=
-#install.dir=C\:\\Users\\${user.name}\\dev\\${spm.alias}
+install.dir=${user.home}/sag/${spm.alias}
+
+# MUST use one of these!
+
+# Defaults for Windows
+# cc.installer=cc-def-10.1-fix5-w64.zip 
  
-# Defaults for linux
-#cc.installer=
-#install.dir=/home/${user.name}/dev/${spm.alias}
+# Defaults for Linux
+cc.installer=cc-def-10.1-fix5-lnxamd64.sh
  
-# Defaults for mac
-#cc.installer=
-#install.dir=/Users/${user.name}/dev/${spm.alias}o
+# Defaults for Mac
+# cc.installer=cc-def-10.1-fix5-osx.sh
 
-repo.product=
-repo.fix=
+is.license.key=YOUR_LICENSE_KEY
+um.license.key=YOUR_LICENSE_KEY
 
-is.license.key=
-um.license.key=
-
-# customized memory configurations for your environment
-# be careful and put the values exactly as they come from the YAML export
+# customize memory configurations for your environment
 is.memory.init=128
 is.memory.max=256
 um.memory.init=512
 um.memory.max=512
-
-# temporary limitation to avoid fix validation.
-skip.fix.dep.validation=true
 ```
-
-Provide your own values for `*.memory.*` properties to test the configuration. For the all other settings - keep the configuration values from the previous stages.
 
 ## Testing Configuration
 
-You can test configuration by re-applying the template to your current setup with different runtime values from the defaults in the template and from your current instance configuration. For example we can change memory settings just a bit from the default values in our template.
+You can test configuration by re-applying the template to your current setup with different parameter values. For example, we can change memory settings just a bit from the default values in our template.
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -232,7 +223,7 @@ There are different ways how you can test your template configuration implementa
 1. You can parameterize major aspects of the configuration and re-apply the template with different parameter values and verify the changes get applied successfully
 2. You can delete configuration instances or even runtime instances and re-apply the template to create and configure them as designed
 3. You can create new runtime instances and compare their configuration with your source instances.
-4. You can provision new environments, for example Test, and compare Dev and Test `environments/installations/instances/configuration` using CC Web UI. This is the option we'll explore later.
+4. You can provision new environments, for example, Test, and compare Dev and Test Installations and Configurations using CC Web UI. This is the option we'll explore later.
 
 ## Summary
 
