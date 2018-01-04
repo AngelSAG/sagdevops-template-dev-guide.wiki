@@ -1,26 +1,26 @@
-# Using Parameters for Customization
+> You want to develop templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. 
 
-You want to develop templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. All of them will have to run on different hosts, use different resources, servers and services. Such differences can be accounted for by designing flexible templates that use variables which can be set as input parameters at the time of template application.
+Different environments will have to run on different hosts, use different resources, servers, and services. Such differences can be accounted for by designing flexible templates that use variables which can be set as input parameters at the time of template application.
 
 1. Open `templates/tutorial/template.yaml` in the text editor and modify `version:` to be `0.2` to denote the change we're making
 2. Add new `changes:` list and add a note about introduction of input parameters
 
-```` 
+```yaml 
 alias: tutorial
 description: How to add parameters
 version: 0.2
 changes:
   - Added input parameters
-````
+```
 
 ## Parameters Definition
 
->Parameters are optional but essential for designing flexible and reusable templates
+> Parameters are optional but essential for designing flexible and reusable templates
 
 1. Add `environments:` section with `default:` subsection where we can add our variables that can be controlled via input parameters
-2. Add name and greeting variables as the following:
+2. Add `name` and `greeting` variables as the following:
 
-````
+```yaml
 alias: tutorial
 description: How to add parameters
 version: 0.2
@@ -32,16 +32,17 @@ environments:
     foo: bar                   # basic variable with default value
     name: ${}                  # required parameter, must be provided by the client
     greeting: "Hello ${name}!" # parameter value can reference other parameters
-````
-**Notes:**
+```
 
-1. To improve usability always try to provide sensible default values for defined variables. This way the user/client does not have to specify the value, unless he/she wants to overwrite the default. foo variable with default value bar is a example of that.
-2. Variable values can reference other variable values using `${otherVarName}`. Example of that is greeting variable using name.
-3. If the default value is not possible and you want the user to provide the value at the template execution time then the variable value must use special value of `${}`
+**NOTES:**
+
+1. To improve usability always try to provide sensible default values for defined variables. This way the user does not have to specify the value unless he/she wants to overwrite the default. foo variable with default value bar is an example of that.
+2. Variable values can reference other variable values using `${otherVarName}`. Example of that is `greeting` variable using `name` variable.
+3. If the default value is not possible and you want the user to provide the value at the template execution time then the variable value must use this special value of `${}`
 
 ## Applying Template with Parameters
 
-Run `ant up` command again to re import and execute the template:
+Run `ant up` command to apply the template:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -54,15 +55,17 @@ BUILD FAILED
 /home/user/Tutorial/tutorial/antcc/lib/sagenv.xml:138: Job execution failed with 'ERROR' status: [SPMCOME0007] Un-handled internal server error. There are unresolved variables in the provided properties: [name, greeting] >> RuntimeException: There are unresolved variables in the provided properties: [name, greeting]
 ```
 
-The error indicates the names of the variables that could not be resolved: both name and greeting. To resolve this problem you need to provide either both variable values or if you know that you really need to provide only name and the greeting default value will allow to resolve it using name, you can provide only name.
+The error indicates the names of the variables that could not be resolved: both `name` and `greeting`. To resolve this problem you need to provide either both variable values or if you know that you really need to provide only `name` and the `greeting` default value will allow to resolve it using `name`, you can provide only `name`.
 
-The input parameter values are specified as simple `name=value` pairs on in the `environment/default/env.properties`. Open the file add the following line
+The input parameter values are specified as simple `name=value` pairs in the `environment/default/env.properties`. 
 
-````
+Open the file add the following line
+
+```
 name=foo
-````
+```
 
-Re execute the template and see the successful output.
+Apply the template:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -82,7 +85,7 @@ BUILD SUCCESSFUL
 Total time: 3 seconds
 ```
 
-If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
+If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-02a -f
@@ -91,11 +94,11 @@ Switched to branch 'stage-02a'
 
 ## Environment Types
 
-It is often makes sense to have different defaults for different environment types. An environment type is just a concepts that is easy to understand if you take **dev**, **test** and **production** environment types, but you can come up with different or other types of environments in your design. Command Central allows you to control variables definition and resolution based on specified environment type. This is how it works.
+It often makes sense to have different defaults for different environment types. An environment type is just a concept that is easy to understand if you take **dev**, **test** and **production** environment types, but you can come up with different types of environments in your design. Command Central allows you to control variables definition and resolution based on specified environment type. This is how it works.
 
 Open `templates/tutorial/template.yaml` in the editor and add additional `dev` and `test` environment types with new variables as shown below.
 
-````
+```yaml
 alias: tutorial
 description: How to add parameters
 version: 0.2
@@ -114,11 +117,11 @@ environments:
     hello: ${}                 # now hello parameter is required
     prev.name: Developer       # new optional parameter
     greeting: "Goodbye ${prev.name}, ${hello}, ${name}!!!" # different default
-````
+```
 
-The input for providing variables is to put them into the `environment/default/env.properties` Edit the file and add the following line
+Edit `environment/default/env.properties` and add the following lines:
 
-````
+```
 #default
 name=foo
  
@@ -129,11 +132,11 @@ name=foo
 #environment.type=test
 #hello=foo
 #name=bar
-````
+```
 
-When no environment.type variable is present, its default value default will be taken. If you want to choose a separate environment, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variable will be resolved.
+When no `environment.type` variable is not explicitly specified then it will to the value of `default`. If you want to choose a different environment type, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variables will get resolved.
 
-Upload and trigger the template by running ant up. If the variables are not resolved correctly regarding the `environment.type`, the run will fail with a similar message.
+Apply the template. If the variables are not resolved the run will fail:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -148,17 +151,17 @@ BUILD FAILED
 Total time: 3 seconds
 ```
 
-Experiment with the different `environment.type` values and rerun the template with ant up. 
+Experiment with the different `environment.type` values and rerun the template using `ant up` command.
 
+**NOTES:**
 
-**NOTES**
-1. Specialized environment type can overwrite defaults defined in default environment section
-2. Specialized environment type can add new variables with default or no default values
+1. Specialized environment type can overwrite defaults defined in the `default` environment section
+2. Specialized environment type can add new variables with or without default values
 3. All default section variables are still available for specialized environment type
 
-_Refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_environments.html%23) for more details on parameters resolution logic._
+> Refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_environments.html%23) for more details on parameters resolution logic.
 
-If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
+If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-02b -f
@@ -167,47 +170,47 @@ Switched to branch 'stage-02b'
 
 ## Environment Instance Configuration
 
-Generally you want to capture your environment instance configuration input parameters into another file that can be placed under version control.
+You want to capture your environment instance configuration input parameters into a file that can be placed under version control.
 
-1. Under the environment folder create a new subfolder called test1 and then an env.properties file inside. Copy the following lines of the `environment/default/env.properties` under the `environment.type=test`
-
-```
-    #test
-    environment.type=test
-    hello=foo1
-    name=bar1
-```
-
-2. Create a subfolder **test2** and another `env.properties` with the following content:
+1. Under the `environments` folder create a new subfolder called `test1` and then an `env.properties` file in this folder. Add the following lines of the `environment/test1/env.properties` file:
 
 ```
-    #test
-    environment.type=test
-    hello=foo2
-    name=bar2
+# Test1
+environment.type=test
+hello=foo1
+name=bar1
 ```
 
-3. Apply template to provision environment instances 'test1' and 'test2' using their instance configuration files:
+2. Create `environment/test2/env.properties` with the following content:
+
+```
+# Test2
+environment.type=test
+hello=foo2
+name=bar2
+```
+
+3. Apply template to provision environment instances `test1` and `test2` using their instance configuration files:
 
 ```bash
-    [user@linuxbox tutorial]$ ant up -Denv=test1
-    ...
-    BUILD SUCCESSFUL
-    Total time: 3 seconds
+[user@linuxbox tutorial]$ ant up -Denv=test1
+...
+BUILD SUCCESSFUL
+Total time: 3 seconds
 
-    [user@linuxbox tutorial]$ ant up -Denv=test2
-    ...
-    BUILD SUCCESSFUL
-    Total time: 3 seconds
+[user@linuxbox tutorial]$ ant up -Denv=test2
+...
+BUILD SUCCESSFUL
+Total time: 3 seconds
 ```
 
-If you have problems achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far
+If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
 
 ```bash
-    [user@linuxbox tutorial]$ git checkout stage-02c -f
-    Switched to branch 'stage-02c'
+[user@linuxbox tutorial]$ git checkout stage-02c -f
+Switched to branch 'stage-02c'
 ```
 
 ## Summary
 
-Congratulations! You have successfully developed a template that supports customization via parameters for different environment types and defined couple of environment instance configurations.
+Congratulations! You have successfully developed a template that supports customization via parameters for different environment types. You also defined two environment instance configurations.
