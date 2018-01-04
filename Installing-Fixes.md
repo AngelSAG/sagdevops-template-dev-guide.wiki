@@ -1,15 +1,16 @@
-# Installing Fixes
+> Install latest fixes right after products are installed. 
 
-It is very important to install latest fixes right after products are installed. Fix installation is similar to product installation.
+Fix installation process is similar to product installation, even simpler!
 
 1. Open `templates/tutorial/template.yaml` in the editor
-2. Add `fix.repo: ${}` parameter  in the default section.
+2. Add `repo.fix: ${}` parameter.
 3. Add `spm.fixes: ALL` parameter. The default value ALL is a special value that instructs to install all applicable fixes from the source fix repository.
-4. Add `fixRepo: ${fix.repo}` property to the management layer to configure the source fix repository for this layer
-5. Add `fixes: ${spm.fixes}` property to the plugins template to instruct the template to install a list of fixes after the products have been installed.
+4. Add `fixRepo: ${repo.fix}` property to the `management` layer to configure the source fix repository for this layer
+5. Add `fixes: ${spm.fixes}` property to the `plugins` template to instruct the template to install a list of fixes after the products have been installed.
 
 The final template looks like this:
-````
+
+```yaml
 alias: tutorial
 description: How to bootstrap local nodes
 version: 0.5
@@ -25,14 +26,14 @@ environments:
     install.dir:  ${}                              # SPM installation directory
     spm.port:     8192                             # SPM connection port
     spm.alias:    dev${spm.port}                   # SPM alias
-    product.repo: ${}                              # default product repo
-    fix.repo:     ${}                              # fixes repository
+    repo.product: ${}                              # default product repo
+    repo.fix:     ${}                              # fixes repository
     spm.fixes:    ALL                              # Default list of fixes to install
  
 layers:                                            # LAYERS definition
   management:                                      # management layer with SPMs
-    productRepo: ${product.repo}                   # product repository for this layer
-    fixRepo:     ${fix.repo}                       # fix repository for this layer
+    productRepo: ${repo.product}                   # product repository for this layer
+    fixRepo:     ${repo.fix}                       # fix repository for this layer
     templates:   [plugins]                         # templates to apply to this layer
  
 templates:                                         # TEMPLATES definition
@@ -41,7 +42,7 @@ templates:                                         # TEMPLATES definition
       ISspm:                                       # Platform Manager Plug-Ins / IS
       NUMspm:                                      # Platform Manager Plug-Ins / UM
     fixes: ${spm.fixes}                            # fixes to install
- 
+
 nodes:                                             # NODES definition
  default:                                          # defaults for any environment type
    default:                                        # default node definition
@@ -56,34 +57,30 @@ nodes:                                             # NODES definition
 provision:                                         # PROVISIONing mapping of layers to nodes
   default:                                         # default environment type
     management: ${spm.alias}                       # management layer is single node
-````
+```
 
-Go to the `environments/default/env.properties` and add a `fix.repo=` parameter and give the alias of the registered master fix repository.
+Edit `environments/default/env.properties` and add a `repo.fix=fixes-10.1` parameter. Make sure the value points to a registered fix repository you have.
+For `cc.installer`, `install.dir` and `repo.product` use the values that you used in the previous stages.
 
-Because of a temporary problem with the fix validation, please also add `skip.fix.dep.validation=true`
-````
-# Defaults for windows
-#cc.installer=
-#install.dir=C\:\\Users\\${user.name}\\dev\\${spm.alias}
+```
+install.dir=${user.home}/sag/${spm.alias}
+
+# MUST use one of these!
+
+# Defaults for Windows
+# cc.installer=cc-def-10.1-fix5-w64.zip 
  
-# Defaults for linux
-#cc.installer=
-#install.dir=/home/${user.name}/dev/${spm.alias}
+# Defaults for Linux
+# cc.installer=cc-def-10.1-fix5-lnxamd64.sh
  
-# Defaults for mac
-#cc.installer=
-#install.dir=/Users/${user.name}/dev/${spm.alias}o
+# Defaults for Mac
+# cc.installer=cc-def-10.1-fix5-osx.sh
 
-product.repo=
-fix.repo=
+repo.product=products-10.1
+repo.fix=fixes-10.1
+```
 
-#temporary limitation to avoid fix validation.
-skip.fix.dep.validation=true
-````
-
-For `cc.installer`, `install.dir` and `product.repo` use the values that you used in the previous stages.
-
-After you're sure that all parameters are set up correctly re-import and apply the template.
+Apply the template:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -92,13 +89,13 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-When the job reports DONE the fixes are listed under Fixes tab in Web UI.
+Installed fixes are listed on Fixes tab in the [Command Central Web UI](https://localhost:8091/cce/web/#installationOverview:ALL/dev8192/2)
 
 ## Summary
 
 Congratulations! You've successfully installed fixes from Empower.
 
-If you have problems achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
+If you have problems achieving the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-05 -f
