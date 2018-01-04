@@ -1,5 +1,3 @@
-# Overview
-
 This guide is designed for Command Central v10.
 
 Command Central composite templates allow organizations start practicing DevOps methodology where IT system management is handled in a very similar manner to the software development lifecycle and becomes part of it.
