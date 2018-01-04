@@ -1,17 +1,21 @@
-# Installing and Updating Core Products
-
 Now that we have our management layer setup and updated with the latest fixes we can install core products and their fixes. The process is exactly the same.
-
->1. To improve performance accessing the master Empower repository setup a mirror repository containing Integration Server and Universal Messaging products.
->2. If you use image repository make sure you created image **with all dependencies** for Integration Server and Universal Messaging
 
 ## Defining Layers and Templates
 
-Let's add two more layers with products and fixes
+Let's add two more layers of products and fixes.
 
 1. Open `templates/tutorial/template.yaml` in the text editor
-2. Add messaging and integration layer using is and um templates respectively
-3. Add Integration Server and Universal Messaging product ids to the templates products list. To find out what product ids for each product use Command Central Web UI reposotory view.
+2. Add `messaging` and `integration` layers using `is` and `um` templates respectively
+3. Add Integration Server and Universal Messaging product IDs to the templates' `products:` list. 
+
+> To find out product IDs open [Command Central Web UI Repository content view](https://sergeis-macbook-pro.local:8091/cce/web/#repositoryContents:/products/products-10.1)
+
+You can also use these commands:
+```bash
+sagcc get repository products content products-10.1 | grep "Integration Server | Server"
+sagcc get repository products content products-10.1 | grep "Universal Messaging | Realm Server"
+```
+
 4. Add both layers to the `provision` section and map to the same spm.alias variable
 
 The template looks like this:
@@ -33,24 +37,21 @@ environments:
     install.dir:  ${}                              # SPM installation directory
     spm.port:     8192                             # SPM connection port
     spm.alias:    dev${spm.port}                   # SPM alias
-    product.repo: ${}                              # Product repo
-    fix.repo:     ${}                              # Fixes repository
+    repo.product: ${}                              # Product repo
+    repo.fix:     ${}                              # Fixes repository
     spm.fixes:    ALL                              # Default list of fixes to install
     is.fixes:     ALL                              # Set of IS fixes
     um.fixes:     ALL                              # Set of UM fixes
 
 layers:                                            # LAYERS definition
+  default:                                         # defaults
+    productRepo: ${repo.product}                   # product repository for all layers 
+    fixRepo:     ${repo.fix}                       # fix repository for all layers
   management:                                      # management layer with SPMs
-    productRepo: ${product.repo}                   # product repository for this layer
-    fixRepo:     ${fix.repo}                       # fix repository for this layer
     templates:   [plugins]                         # templates to apply to this layer
   messaging:
-    productRepo: ${product.repo}                   # product repository for this layer
-    fixRepo:     ${fix.repo}                       # fix repository for this layer
     templates:   [um]                              # templates to apply to this layer
   integration:
-    productRepo: ${product.repo}                   # product repository for this layer
-    fixRepo:     ${fix.repo}                       # fix repository for this layer
     templates:   [is]                              # templates to apply to this layer
 
 templates:                                         # TEMPLATES definition
@@ -89,7 +90,7 @@ provision:                                         # PROVISIONing mapping of lay
 
 You don't have to change anything in the `environment/default/env.properties`.
 
-Re-import the template and apply as before
+Apply the template:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -98,26 +99,24 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-When the template completes the requested products will show up under Products tab and fixes under Fixes tab in the Web UI.
+When the template completes the requested products will show up under Products tab and fixes under Fixes tab in the [Web UI](https://localhost:8091/cce/web/#installationOverview:ALL/dev8192/1)
 
 ## Product and Fix Ids
 
-You can list the product IDs using the `sagcc list repository products content` command or by selecting the `Show ID Column` check box when viewing the contents of a product repository in the Web UI.
+You can list the product IDs using the `sagcc list repository products content` command or by selecting the `Show ID Column` checkbox when viewing the contents of a product repository in the Web UI.
 
-You can list the fix IDs using the `sagcc list repository fixes content` or by selecting the `Show Fix Name Column` check box when viewing the contents of a fix repository in the Web UI. If you set `fixes: ALL`, Command Central installs all fixes from the fix repository that are applicable to the currently installed products.
+> To find out if a particular product installation is supported see [Command Central Supportability Matrix](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/command_central_supported_features_matrix.pdf)
 
-## Supported Products
+You can list the fix IDs using the `sagcc list repository fixes content` or by selecting the `Show Fix Name Column` checkbox when viewing the contents of a fix repository in the Web UI. If you set `fixes: ALL`, Command Central installs all fixes from the fix repository that are applicable to the currently installed products.
 
-Information whether a particular product can be installed via Command Central can be found in the [Command Central Support-ability Matrix](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/command_central_supported_features_matrix.pdf)
+**IMPORTANT:**
 
-**Important**
-
-1. Always double check the product ids for the release version you're using as they sometimes change from release to release
-2. Only webMethods 9.8+ products can be installed using Command Central composite templates and CLI.
+1. Always double check the product IDs for the release version you're using as they sometimes change from release to release
+2. Only webMethods 9.8+ products can be installed using Command Central composite templates and CLI. Older releases are not supported.
 
 ## Experiment
 
-Add one or more supported products to the **is**. For example an IS JDBC Adapter (jdbcAdapter)
+Add one or more supported products to the `is` template. For example, add IS JDBC Adapter (jdbcAdapter)
 
 ## Summary
 
