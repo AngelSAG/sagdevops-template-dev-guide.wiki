@@ -1,27 +1,27 @@
-# End-2-End Remote Test Environment Setup
-
 So far our development was done against a local dev installation. This is the recommended method because it is the simplest to get started. Once you get more comfortable you can perform the same development process against a remote host.
 
 Let's test our template on a remote host which will represent our Test environment.
 
-## Configure Repositories
+## Configure Mirror Repositories
 
 We installed Command Central on a local box with access to the Internet for easy access to all required products and fixes.
 
-If the target remote host does not have access to the Internet, but if it has access to the Command Central server, setup mirror product and fix repositories on Command Central server. Please see Command Central documentation on how to create mirror repositories.
+If the target remote host does not have access to the Internet, but if it has access to the Command Central server, setup mirror product and fix repositories on Command Central server.
 
-## Configure Credentials
+Your Command Central server should already have products-10.1 and fixes-10.1 mirror repositories configured.
+
+## Configure remote hosts access Credentials
 
 To allow remote bootstrap you need to configure a set of credentials:
 
 1. Credentials for remote hosts. This is required.
-2. Credentials with a strong Administrator password. This is optional but strongly recommended for production environments.
+2. Credentials with a custom strong Administrator password. This is optional but strongly recommended for production environments.
 
-Please see Command Central documentation on how to configure credentials.
+Use Command Central Web UI [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) to add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
 
 ## Enable Remote Bootstrap
 
-> Command Central requires SSH access to the remote hosts to allow remote bootstrap process.
+> Command Central requires SSH access to the remote hosts to allow the remote bootstrap process.
 
 Extend the template by providing additional configuration for `nodes:/default:/default:` section with the use of typical variables for remote system SSH connection:
 
@@ -31,7 +31,6 @@ environments:
     ### Remote system SSH access
     os.credentials: ${}                     # remote machine SSH credentials
     os.port:        22                      # remote machine SSH port
-    ### Customized
     spm.credentials: DEFAULT_ADMINISTRATOR  # credentials for remote SPM
 
 nodes:
@@ -42,21 +41,22 @@ nodes:
       credentials: ${spm.credentials}       # credentials for SPM Administrator password
       bootstrapInfo:
         installDir: ${install.dir}
-        installer: ${cc.installer}          # cc installer that can be found in cc_home/profiles/CCE/data/installers. Specific for each OS.
+        installer: ${cc.installer}          # cc installer that can be found in cc_home/profiles/CCE/data/installers.
         port: ${os.port}                    # remote host SSH port
         credentials: ${os.credentials}      # remote host credentials
 ```
 
-> If you get into problems, check out troubleshooting section in the Bootstrap Tutorial
-
 ## Map Layers to Remote Host
 
-All our current layers are mapped to the same `spm.alias` node which is explicitly assigned to localhost. To allow layers provisioning onto any remote host we need to add new mapping to the provision section and map the layers to the host name. Normally this is done by introducing server `environment.type` and a variable like `spm.host`.
+All our current layers are mapped to the same `spm.alias` node which is explicitly assigned to localhost. To allow layers provisioning onto any remote host we need to add a new mapping to the `provision` section and map the layers to a remote machine. Normally this is done by introducing server `environment.type` and a variable like `spm.host`.
 
 ```yaml
 environments:
-  server:                                          # new environment type
-    spm.host: ${}                                  # remote host to provision to
+  server:
+    os.credentials:  ${}                           # remote machine SSH credentials
+    os.port:         22                            # remote machine SSH port
+    spm.alias:       ${}                           # remote node alias
+    spm.host:        ${}                           # remote machine hostname
 
 provision:
   default:                                         # default environment type
@@ -64,9 +64,9 @@ provision:
     messaging:   ${spm.alias}                      # messaging layer
     integration: ${spm.alias}                      # integration layer
   server:                                          ### new environment type
-    management:  ${spm.host}                       # management layer
-    messaging:   ${spm.host}                       # messaging layer
-    integration: ${spm.host}                       # integration layer
+    management:  ${spm.alias}                      # management layer
+    messaging:   ${spm.alias}                      # messaging layer
+    integration: ${spm.alias}                      # integration layer
 ```
 
 The complete template now looks like this:
@@ -91,8 +91,8 @@ environments:
     install.dir:  ${}                              # SPM installation directory
     spm.port:     8192                             # SPM connection port
     spm.alias:    dev${spm.port}                   # SPM alias
-    product.repo: ${}                              # Product repo
-    fix.repo:     ${}                              # Fixes repository
+    repo.product: ${}                              # Product repo
+    repo.fix:     ${}                              # Fixes repository
     spm.fixes:    ALL                              # Default list of fixes to install
     is.fixes:     ALL                              # Set of IS fixes
     um.fixes:     ALL                              # Set of UM fixes
@@ -111,10 +111,9 @@ environments:
     spm.secure: false                        # disable SPM SSL connection by default
     spm.credentials: DEFAULT_ADMINISTRATOR   # SPM Administrator default/custom password
 
+  server:
     os.credentials:  ${}                     # remote machine SSH credentials
     os.port:         22                      # remote machine SSH port - default value
-
-  server:
     spm.host: ${}
     spm.port: 8092                           # SPM connection port
     is.um.url: "nsp://${spm.host}:${um.instance.port}" # proper UM URL
@@ -137,7 +136,7 @@ templates:                                         # TEMPLATES definition
       NUMspm:                                      # Platform Manager Plug-Ins / UM
     fixes: ${spm.fixes}                            # fixes to install
   is:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
       "IntegrationServer/config/licenseKey.xml": ${is.license.key}
     products:                                      # product list to install
       integrationServer:                           # Integration Server productId
@@ -169,7 +168,7 @@ templates:                                         # TEMPLATES definition
     fixes: ${is.fixes}                             # fixes to install
 
   um:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
       "UniversalMessaging/server/templates/licence.xml": ${um.license.key}
     products:                                      # product list to install
       NUMRealmServer:                              # Universal Messaging productId
@@ -195,10 +194,14 @@ nodes:                                             # NODES definition
      bootstrapInfo:
        installDir: ${install.dir}                  # installation directory
        installer:  ${cc.installer}                 # cc installer that can be found in cc_home/profiles/CCE/data/installers
-       credentials: ${os.credentials}              # SSH credentials
-
    ${spm.alias}:                                   # definition for specific nodeAlias
      host: localhost                               # Use localhost
+  
+  server:
+    ${spm.alias}:                                  # definition for specific nodeAlias
+      host: ${spm.host}                            # Use specific host
+      bootstrapInfo:
+        credentials: ${os.credentials}             # remote host credentials
 
 provision:                                         # PROVISIONing mapping of layers to nodes
   default:                                         # default environment type
@@ -206,9 +209,9 @@ provision:                                         # PROVISIONing mapping of lay
     messaging:   ${spm.alias}                      # messaging layer is single node
     integration: ${spm.alias}                      # integration layer is single node
   server:                                          # default environment type
-    management:  ${spm.host}                       # management layer is single node
-    messaging:   ${spm.host}                       # messaging layer is single node
-    integration: ${spm.host}                       # integration layer is single node
+    management:  ${spm.alias}                      # management layer is single node
+    messaging:   ${spm.alias}                      # messaging layer is single node
+    integration: ${spm.alias}                      # integration layer is single node
 ```
 
 ## Remote Test Environment Configuration
@@ -217,32 +220,29 @@ provision:                                         # PROVISIONing mapping of lay
 2. Modify the new file to match your remote machine configuration.
 
 ```bash
-# Test UNIX environment
-cc.installer=
+os.platform=lnxamd64
+os.credentials=REMOTE
+
+cc.installer=cc-def-10.1-fix5-${os.platform}.sh
 install.dir=/home/${user.name}/softwareag
 
-repo.product=
-repo.fix=
+repo.product=products-10.1
+repo.fix=fixes-10.1
 
-is.license.key=
-um.license.key=
+is.license.key=YOUR_LICENSE
+um.license.key=YOUR_LICENSE
 
 environment.type=server
-spm.host=
-spm.port=
-os.credentials=
+spm.host=YOUR_HOST
 
 # customized memory configurations for your test environment
 is.memory.init=128
 is.memory.max=256
 um.memory.init=512
 um.memory.max=512
-
-#skip fix validation util it gets resolved
-skip.fix.dep.validation=true
 ```
 
-> You _may_ simulate remote node setup over SSH if you box is SSH enabled, for example Linux or OS X of Windows with OpenSSH. In this case just use set spm.host as your machine hostname, but NOT localhost as it is reserved for local bootstraps.
+> You _may_ simulate remote node setup over SSH if you local Linux or Mac box is SSH enabled. In this case just use set spm.host as your machine hostname, but NOT localhost as it is reserved for local bootstraps.
 
 ## Provision Single Host Environment
 
@@ -274,11 +274,12 @@ Let's call this environment type cluster and modifying provision map to the abov
 
 ```yaml
 environments:
-  cluster:         ### new environment type
-    spm.hosts: ${}   # one or more hosts for the environment
-    is.hosts:  ${}   # one or more hosts defined as [host1,host2]
-    um.host:   ${}   # one host
-    is.um.url: "nsp://${um.host}:${um.instance.port}" # proper UM URL
+  cluster:                                         ### new environment type
+    os.credentials:  ${}                           # remote machine SSH credentials
+    spm.hosts:       ${}                           # one or more hosts for the environment
+    is.hosts:        ${}                           # one or more hosts defined as [host1,host2]
+    um.host:         ${}                           # one host
+    is.um.url:       "nsp://${um.host}:${um.instance.port}" # proper UM URL
 
 provision:
   cluster:                                       ### new environment type
@@ -291,32 +292,28 @@ provision:
 2. Modify the new file to match your remote machine configuration.
 
 ```bash
-# Staging UNIX environment
-cc.installer=
+environment.type=cluster
+spm.hosts=[YOUR_HOST1, YOUR_HOST2, YOUR_HOST3]
+um.host=YOUR_HOST1
+is.hosts=[YOUR_HOST2, YOUR_HOST3]
+
+os.platform=lnxamd64
+os.credentials=REMOTE
+
+cc.installer=cc-def-10.1-fix5-${os.platform}.sh
 install.dir=/home/${user.name}/softwareag
 
-repo.product=
-repo.fix=
+repo.product=products-10.1
+repo.fix=fixes-10.1
 
-is.license.key=
-um.license.key=
+is.license.key=YOUR_LICENSE
+um.license.key=YOUR_LICENSE
 
-environment.type=cluster
-spm.hosts=[]
-um.host=
-is.hosts=[]
-
-spm.port=
-os.credentials=
-
-# customized memory configurations for your test environment
+# customized memory configurations for your staging environment
 is.memory.init=128
 is.memory.max=256
 um.memory.init=512
 um.memory.max=512
-
-#skip fix validation util it gets resolved
-skip.fix.dep.validation=true
 ```
 
 Apply the template using the new `staging` environment configuration.
@@ -328,7 +325,7 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-If you had not achieving the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/staging/env.properties` because the version that you'll check out will overwrite them.
+If you have not achieved the goals of this tutorial stage, just use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/staging/env.properties` because the version that you'll check out will overwrite them.
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-09b
@@ -339,4 +336,4 @@ Switched to branch 'stage-09b'
 
 Congratulations !!!
 
-You've completed your first template development and now know how to develop, test and use composite templates for provisioning a simple local or complex, multi-host, multi-layer environments with products, fixes, runtime instances and configuration.
+You've completed your first template development and now know how to develop, test and use composite templates for provisioning a simple local or complex, multi-host, multi-layer environments with products, fixes, runtime instances, and configuration.
