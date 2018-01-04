@@ -1,5 +1,3 @@
-# Project Structure and Navigation Through the Tutorial Steps
-
 1. Go to your project working folder, e.g. CommandCentralProjects, and checkout the tutorial git repository
 
 ```bash
