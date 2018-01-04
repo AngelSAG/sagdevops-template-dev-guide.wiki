@@ -1,5 +1,3 @@
-# What's Next and Additional Resources
-
 Please visit the following site for more content and updates
 
 1. [Official Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/Command_Central/10-1_Command_Central_webhelp/index.html)
