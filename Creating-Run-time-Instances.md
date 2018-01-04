@@ -1,29 +1,25 @@
-# Creating Run-time Instances
-
-Some products like Integration Server, Universal Messaging, My webMethods Server, Apama, support multiple instances. When you install these products using Command Central you don't get instances created. You have an opportunity to create a fully customized instance based on the environment instance configuration.
+Some products including Integration Server and Universal Messaging support multiple instances. When you install these products using Command Central you don't get instances created. You have an opportunity to create a fully customized instance based on the environment instance configuration.
 
 To find out what products support instance management you can use the following CC CLI command:
 
 ```bash
-# list products on a particular SPM node that support instance management
-sagcc list instances dev8192 supportedproducts
+[user@linuxbox tutorial]$ sagcc list instances dev8192 supportedproducts
+Node Alias      Product Id              Product Display Name                    Version
+dev8192         NUMRealmServer          Universal Messaging | Realm Server      10.1.0.0.96243
+dev8192         integrationServer       Integration Server | Server             10.1.0.0.99
+dev8192         PIECore                 Infrastructure | Integration Core       10.1.0.0.99
 ```
 
-where dev8192 is the node alias for the managed installation
+where dev8192 is the node alias for the managed installation.
 
->Product instance management requires corresponding product SPM Plugin. Most products install SPM Plugin automatically, but not all. Ensure you have required plugin(s) installed along with the products.
+> Product instance management requires corresponding product SPM Plugin. Most products install SPM Plugin automatically, but not all. Ensure you have required plugins installed.
 
 ## Providing Licenses
 
-For the tutorial purposes we will need a valid IS and UM instances that will be imported into Command Central and then distributed. In case you don't have them present, just skip the license instructions in the template itself.
+We will need a valid Integration Server and Universal Messaging licenses to import into Command Central and then use when runtime instances are created.
 
-To use the licenses:
-
-1. In Command Central Web UI, navigate to Licensing > Keys. Use + icon to import license files and assign them
-license key aliases.
-2. Configure the template to the referenced licenses using `licenses:` section with `<targetFilePath> : <licenseKeyAlias>` pairs
-
-The template fragment to handle licenses looks like this:
+1. Open [Command Central Web UI License Keys view](https://locahost:8091/cce/web/#licensing:) and Use + icon to import license files.
+2. Open `template/tutorial/template.yaml` in the text editor and add `licenses:` sections with `<targetFilePath> : <licenseKeyAlias>` pairs like this:
 
 ```yaml
 templates:                                         # TEMPLATES definition
@@ -41,21 +37,20 @@ templates:                                         # TEMPLATES definition
     fixes: ${um.fixes}                             # fixes to install
 ```
 
-where the license aliases are already parameterized. This will copy a specified license from Command Central repository to the target managed node and save as a file. The license file then can be used when creating runtime instances of the products.
+This will copy specified licenses from Command Central repository to the target managed node and save them as files in the target locations. The license files then can be passed into the runtime instance creation as a parameter.
 
-## Defining Run-time Instances
+## Defining Runtime Instances
 
 1. Open `template/tutorial/template.yaml` in the text editor.
-2. Add `inst1:` under `integrationServer:` to create inst1 IS instance. Use `license.file` instance configuratino property
+2. Add `inst1:` under `integrationServer:` to create inst1 IS instance. Use `license.file` instance configuration property
 to point to IS license file location from the `licenses:` section.
-3. Repeat the same for `inst1:` instance under `NUMRealmServer:` but use UM specific instance configration properties.
-4. Add other required instance configuraiton properties to both IS and UM instances.
+3. Repeat the same for `inst1:` instance under `NUMRealmServer:` but use UM-specific instance configuration properties.
+4. Add other required instance configuration properties to both IS and UM instances.
 
->Please refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_inline_templates.html%23)
+> Please refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_inline_templates.html%23)
 for more details how to create instances.
->See [Command Central Template Library](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates) for examples of templates for different products.
 
-The template should looks like this:
+The template now looks like this:
 
 ```yaml
 alias: tutorial
@@ -86,8 +81,8 @@ environments:
 
 layers:                                            # LAYERS definition
   default:
-    productRepo: ${repo.product}                   # product repository for this layer
-    fixRepo:     ${repo.fix}                       # fix repository for this layer
+    productRepo: ${repo.product}                   # product repository for all layers
+    fixRepo:     ${repo.fix}                       # fix repository for all layers
   management:                                      # management layer with SPMs
     templates:   [plugins]                         # templates to apply to this layer
   messaging:
@@ -102,7 +97,7 @@ templates:                                         # TEMPLATES definition
       NUMspm:                                      # Platform Manager Plug-Ins / UM
     fixes: ${spm.fixes}                            # fixes to install
   is:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
       "IntegrationServer/config/licenseKey.xml": ${is.license.key}
     products:                                      # product list to install
       integrationServer:                           # Integration Server productId
@@ -114,7 +109,7 @@ templates:                                         # TEMPLATES definition
 
     fixes: ${is.fixes}                             # fixes to install
   um:                                              # template alias
-    licenses:                                      # copy lincense from the license repository to a template location
+    licenses:                                      # copy license from the license repository to a template location
       "UniversalMessaging/server/templates/licence.xml": ${um.license.key}
     products:                                      # product list to install
       NUMRealmServer:                              # Universal Messaging productId
@@ -146,26 +141,35 @@ provision:                                         # PROVISIONing mapping of lay
 
 ## Adding Environment Instance Configuration Properties
 
-Go to the `environment/default/env.properties` and add `is.license.key=` and `um.license.key=` to point the respective aliases in 
-the Command Central license repository.
+Edit `environment/default/env.properties` and add `is.license.key=` and `um.license.key=` to point the respective aliases in the Command Central license repository.
 
 ```bash
-cc.installer=
-install.dir=${user.home}/dev/${spm.alias}
-repo.product=
-repo.fix=
+install.dir=${user.home}/sag/${spm.alias}
 
-is.license.key=
-um.license.key=
+# MUST use one of these!
 
-# temporary limitation to avoid fix validation.
-skip.fix.dep.validation=true
+# Defaults for Windows
+# cc.installer=cc-def-10.1-fix5-w64.zip 
+ 
+# Defaults for Linux
+# cc.installer=cc-def-10.1-fix5-lnxamd64.sh
+ 
+# Defaults for Mac
+# cc.installer=cc-def-10.1-fix5-osx.sh
+
+repo.product=products-10.1
+repo.fix=fixes-10.1
+
+is.license.key=YOUR_LICENSE_KEY
+um.license.key=YOUR_LICENSE_KEY
 ```
 
 The new elements are the two license key alias variables!
 
->If you don't have license files you can comment out license related template sections and properties.
-UM will be functional with the default evaluation license but IS instance will only run for 30 minutes and then shut down!
+> If you don't have license files you can comment out license related template sections and properties.
+
+* Universal Messaging will be functional with the default evaluation license.
+* Integration Server will only run for 30 minutes and then shut down.
 
 Apply the template:
 
@@ -176,7 +180,7 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-When the job successfully completes the Web UI will show two new instances under Instances tab, up and running and having your licenses applied.
+When the job successfully completes the Web UI will show two new instances under [Instances tab](https://localhost:8091/cce/web/#environment:ALL/t/0), up and running and having your licenses applied.
 
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far.
 Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
@@ -188,10 +192,43 @@ Switched to branch 'stage-07'
 
 ## Instance Parameters Reference
 
-Each product support different instance parameters. Consult documentation on supported properties for each product by searching for `sagcc create instances` command.
+> Each product supports different instance parameters. 
 
->See [Command Central Template Library](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates) for examples of templates for different products and how they define instances.
+You have several options for discovering these parameters:
+
+1. Consult product-specific documentation by searching for `sagcc create instances` command.
+
+2. Consult [Command Central Template Library](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates)
+
+3. Create product instance using Command Central Web UI and then request its properties using `sagcc get instances nodeAlias instanceId`. For example for our instances it would look like this:
+
+```bash
+[user@linuxbox tutorial]$ sagcc get instances dev8192 Universal-Messaging-inst1
+#Thu Jan 04 13:11:39 PST 2018
+license.file=.../sag/dev8192/UniversalMessaging/server/inst1/licence.xml
+instance.ip=localhost
+instance.port=9001
+instance.name=inst1
+instance.dataDir=.../sag/dev8192/UniversalMessaging/server/inst1
+```
+
+```bash
+[user@linuxbox tutorial]$ sagcc get instances dev8192 integrationServer-inst1
+#Thu Jan 04 13:15:21 PST 2018
+jmx.port=5553
+db.url=jdbc\:derby\:embedded;create\=true
+license.file=.../sag/dev8192/IntegrationServer/instances/inst1/config/licenseKey.xml
+primary.port=5551
+instance.name=inst1
+db.username=APP
+install.service=false
+db.alias=Embedded_Database_Pool
+diagnostic.port=5552
+package.list=
+db.type=derby
+db.password=APP
+```
 
 ## Summary
 
-Congratulations! You've created instances of the core products and applied licenses to them.
+Congratulations! You've successfully created instances of the core products.
