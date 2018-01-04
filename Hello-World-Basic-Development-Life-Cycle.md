@@ -35,9 +35,22 @@ You can check Command Central default log by running `ant log` command
 
 ```bash
 [user@linuxbox tutorial]$ ant log
- 
-TODO...
- 
+...
+[cc] 2018/01/04 11:56:22 INFO  #1174  Begin applying composite template: tutorial
+[cc] 2018/01/04 11:56:22 INFO  #1174  Skipping stage: Checking migration source nodes registry...
+[cc] 2018/01/04 11:56:22 INFO  #1174  Skipping stage: Adding source nodes to Command Central:  ...
+[cc] 2018/01/04 11:56:22 INFO  #1174  Skipping stage: Updating migration source nodes registry...
+[cc] 2018/01/04 11:56:22 INFO  #1174  Skipping stage: Preparing source machines for migration:  ...
+[cc] 2018/01/04 11:56:22 INFO  #1174  Skipping stage: Preparing target machines for migration:  ...
+[cc] 2018/01/04 11:56:22 WARN  #1174  No nodes will be bootstrapped!
+[cc] 2018/01/04 11:56:22 INFO  #1174  Updating inventory cache for nodes []
+[cc] 2018/01/04 11:56:22 INFO  #1174  Updating configurations cache for nodes []
+[cc] 2018/01/04 11:56:22 INFO  #1174  Layers to provision: []
+[cc] 2018/01/04 11:56:22 INFO  #1174  Updating inventory cache for nodes []
+[cc] 2018/01/04 11:56:22 INFO  #1174  Updating configurations cache for nodes []
+[cc] 2018/01/04 11:56:22 INFO  #1174  Finish applying composite template: tutorial
+[cc] 2018/01/04 11:56:22 INFO  #1174  Job completed: id 66 status DONE started Thu Jan 04 11:56:22 PST 2018 - Applying template tutorial
+
 BUILD SUCCESSFUL
 ```
 
