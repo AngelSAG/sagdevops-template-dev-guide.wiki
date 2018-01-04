@@ -1,14 +1,13 @@
 # Project Structure and Navigation Through the Tutorial Steps
 
-1. Create new project working folder, for example CommandCentralProjects. Go into the folder and checkout  the git repository https://github.com/SoftwareAG/sagdevops-template-dev-guide
+1. Go to your project working folder, e.g. CommandCentralProjects, and checkout the tutorial git repository
 
 ```bash
-mkdir CommandCentralProjects
-git clone --recursive https://github.com/SoftwareAG/sagdevops-template-dev-guide.git
-cd sagdevops-template-dev-guide
+git clone --recursive https://github.com/SoftwareAG/sagdevops-template-dev-guide.git tutorial
+cd tutorial
 ```
 
-This command will checkout the a layout of a composite template project. It looks like this
+This command will check out the tutorial project which looks like this:
 
 ```
 build.xml
@@ -21,13 +20,13 @@ templates/
      template.yaml
 ```
 
-The project uses the **antcc** library (https://github.com/SoftwareAG/sagdevops-antcc) and follows it default layout. This significantly simplifies the development of the composite templates by reducing the number of steps needed to upload, run and check the execution status of a composite template.
+The project uses the [antcc library](https://github.com/SoftwareAG/sagdevops-antcc) and follows its default layout. This significantly simplifies the development by reducing the number of steps needed to upload, run and check the execution status of a composite template job.
 
 The tutorial template can be found in `templates/tutorial/template.yaml` file.
 
-The `environment/default/env.properties` file is a set of default input parameters inputs for the composite template execution.
+The `environment/default/env.properties` file is a set of default input parameters inputs for the composite template application.
 
-2. Verify installed tools by running ant command to get short usage help from antcc library:
+2. Verify installed tools by running `ant` command to get short usage help from the antcc library:
 
 ```bash
 [user@linuxbox tutorial]$ ant -p
@@ -46,7 +45,7 @@ Main targets:
  ...
 ```
 
-3. We'll use git branches to navigate through the steps of the tutorial. After the initial checkout please execute the following command
+3. The project relies on multiple git branches to navigate through the steps of the tutorial.
 
 ```bash
 [user@linuxbox tutorial]$ git branch -r
@@ -66,4 +65,6 @@ Main targets:
   origin/stage-09b
 ```
 
-By checking out the repository you're already on `stage-00` and your project layout is set up. You can now begin your composite template development.
+You should be on the initial `stage-00`. 
+
+You can now begin your composite template development.
