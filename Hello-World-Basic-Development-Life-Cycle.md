@@ -15,7 +15,7 @@ description: Hello Command Central DevOps World!
 version: 0.1
 ```
 
-> See complete template DSL documentation [here](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fruntime_template_reference.html%23)
+> See complete template DSL documentation [here](https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fref_dsl_template_definition.html%23)
 
 Apply the template by running the `ant up` command:
 
