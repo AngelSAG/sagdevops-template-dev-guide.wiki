@@ -13,9 +13,7 @@ Software AG will provide a Web-based tool for composite template development in 
 You need Windows, Mac or Linux workstation with **the Internet access** and credentials for SAG Software Download Center, plus 20 GB of free disk space.
 
 1. Install Java 1.8.x (JRE) and Apache Ant 1.9.x
-These are required to use the antcc framework install.
-
-Note: for info on how to install…
+These are required to use the antcc framework install. For info on how to install…
 * Java 1.8.x (JRE)
 https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html
 * Ant 1.9.x
@@ -25,8 +23,7 @@ http://ant.apache.org/manual/install.html
 
 To follow this tutorial you will need a Git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using code branches of this GitHub project.
 
-To install and configure Command Central server on your local workstation and configure it with project directory structure, required credentials, repositories, licenses to run the tutorial. 
-You will need:
+To install and configure Command Central server on your local workstation and configure it with project directory structure, required credentials, repositories, and licenses to run the tutorial, you will need:
 
 • Empower Software Download Center credentials (email and password) - Licensed Integration Server and Universal Messaging products available for download from Empower SDC
 
