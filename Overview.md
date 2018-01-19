@@ -23,9 +23,10 @@ http://ant.apache.org/manual/install.html
 
 To follow this tutorial you will need a Git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using code branches of this GitHub project.
 
-To install and configure Command Central server on your local workstation and configure it with project directory structure, required credentials, repositories, and licenses to run the tutorial, you will need:
+3. Install and configure Command Central server on your local workstation and configure it with project directory structure, required credentials, repositories, and licenses to run the tutorial, you will need:
 
-• Empower Software Download Center credentials (email and password) - Licensed Integration Server and Universal Messaging products available for download from Empower SDC
+* Empower Software Download Center credentials (email and password)
+* Licensed Integration Server and Universal Messaging products available for download from Empower SDC
 
 The easiest way to do this is to use the Software AG GitHub repository [SoftwareAG/sagdevops-cc-server](https://github.com/SoftwareAG/sagdevops-cc-server) **by doing the following**:
 1. Decide on root directory for your Command Central project directories (e.g. user home directory).
