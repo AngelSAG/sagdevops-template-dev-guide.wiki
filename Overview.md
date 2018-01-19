@@ -29,10 +29,15 @@ To follow this tutorial you will need a Git client and very basic git knowledge.
 * Licensed Integration Server and Universal Messaging products available for download from Empower SDC
 
 The easiest way to do this is to use the Software AG GitHub repository [SoftwareAG/sagdevops-cc-server](https://github.com/SoftwareAG/sagdevops-cc-server) **by doing the following**:
-1. Decide on root directory for your Command Central project directories (e.g. user home directory).
-2. Open a Git command window (**on Windows run as Administrator**)
-3. Switch to root directory
-4. Create the Command Central project directory and install / configure Command Central by typing the following commands:
+
+a) Decide on root directory for your Command Central project directories (e.g. user home directory).
+
+b) Open a Git command window (**on Windows run as Administrator**)
+
+c) Switch to root directory
+
+d) Create the Command Central project directory and install / configure Command Central by typing the following commands:
+
 
 `mkdir CommandCentralProjects`
 
