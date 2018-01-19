@@ -34,12 +34,15 @@ Setup Command Central server on your **local workstation** and configure it with
 
 > The easiest way to setup Command Central setup is to use [Command Central Server project](https://github.com/SoftwareAG/sagdevops-cc-server)
 
+> IMPORTANT: On Windows run commands below 'As Administrator'
+
 ```bash
 mkdir CommandCentralProjects
 git clone --recursive https://github.com/SoftwareAG/sagdevops-cc-server.git
 cd sagdevops-cc-server
 
-ant boot up -Denv=tutorial
+ant boot -Daccept.license=true
+ant up -Denv=tutorial
 ```
 
 > NOTE: the setup process may take up to an hour or more
