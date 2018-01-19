@@ -38,16 +38,15 @@ c) Switch to root directory
 
 d) Create the Command Central project directory and install / configure Command Central by typing the following commands:
 
+```bash
+mkdir CommandCentralProjects
+git clone --recursive https://github.com/SoftwareAG/sagdevops-cc-server.git
+cd sagdevops-cc-server
 
-`mkdir CommandCentralProjects`
+ant boot -Daccept.license=true
 
-`git clone --recursive https://github.com/SoftwareAG/sagdevops-cc-server.git`
-
-`cd sagdevops-cc-server`
-
-`ant boot -Daccept.license=true`
-
-`ant up –Denv=tutorial`
+ant up –Denv=tutorial
+```
 
 **NOTE:** you will be asked to provide your Empower userid and password, so please pay attention to the console.
 The setup process may take up to an hour or more.
