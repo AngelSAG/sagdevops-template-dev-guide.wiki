@@ -2,20 +2,21 @@
 
 ## Template YAML
 
-1. Open to the `templates/tutorial/template.yaml` file in a YAML-enabled editor
+1. Open the `templates/tutorial/template.yaml` file in a YAML-enabled editor
 2. Each template MUST have a unique identifier, `alias`, within Command Central templates list. The alias can only have alpha-numeric characters, underscores, dashes, and dots.
 3. The `description` is optional but always useful. It _should_ be short.
 4. The `version` is optional but also useful
 
-Enter the following initial version of the template.
+Enter the following in the initial version of the template.
 
 ```yaml
 alias: tutorial
 description: Hello Command Central DevOps World!
 version: 0.1
 ```
+Save the changes you made to template.yaml
 
-> See complete template DSL documentation [here](https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fref_dsl_template_definition.html%23)
+> See complete template DSL (Domain Specific Language) documentation [here](https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fref_dsl_template_definition.html%23)
 
 Apply the template by running the `ant up` command:
 
@@ -56,19 +57,21 @@ BUILD SUCCESSFUL
 
 ## Experiment
 
-Make a minor change to the template, for example, add `!!!` to the description property 
+Make a minor change to the template, for example, add `!!` to the description property 
 
 ```yaml
-description: Hello Command Central DevOps World !!!
+description: Hello Command Central DevOps World!!!
 ```
+
+Save your changes.
 
 Run `ant up log`
 
 ## Summary
 
-Congratulations! You have completed basic composite template development lifecycle.
+Congratulations! You have completed the basic composite template development lifecycle.
  
-To fast forward your project to the end of this step execute the following command:
+To continue with the next step in the tutorial project, type the following command:
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-01 -f
