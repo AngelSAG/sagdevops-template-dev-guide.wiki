@@ -1,5 +1,5 @@
-1. Go to your project working folder, e.g. CommandCentralProjects, and checkout the tutorial git repository
-To do this, open your Git command window type:
+1. Go to your project working folder, e.g. CommandCentralProjects, and checkout the tutorial git repository.
+To do this, open your Git command window and type:
 
 ```bash
 git clone --recursive https://github.com/SoftwareAG/sagdevops-template-dev-guide.git tutorial
@@ -19,7 +19,7 @@ templates/
      template.yaml
 ```
 
-The project uses the [antcc library](https://github.com/SoftwareAG/sagdevops-antcc) and follows its default layout. This significantly simplifies the development by reducing the number of steps needed to upload, run and check the execution status of a composite template job.
+The project uses the [antcc library](https://github.com/SoftwareAG/sagdevops-antcc) and follows its default layout. This significantly simplifies composite template development by reducing the number of steps needed to upload, run and check the execution status of a composite template job.
 
 The tutorial for composite templates can be found in `templates/tutorial/template.yaml` file.
 
