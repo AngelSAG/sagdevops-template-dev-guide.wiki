@@ -1,4 +1,4 @@
-> You want to develop templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. 
+> You likely will want to develop templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. 
 
 Different environments will have to run on different hosts, use different resources, servers, and services. Such differences can be accounted for by designing flexible templates that use variables which can be set as input parameters at the time of template application.
 
@@ -34,6 +34,8 @@ environments:
     greeting: "Hello ${name}!" # parameter value can reference other parameters
 ```
 
+Save the changes.
+
 **NOTES:**
 
 1. To improve usability always try to provide sensible default values for defined variables. This way the user does not have to specify the value unless he/she wants to overwrite the default. foo variable with default value bar is an example of that.
@@ -57,15 +59,15 @@ BUILD FAILED
 
 The error indicates the names of the variables that could not be resolved: both `name` and `greeting`. To resolve this problem you need to provide either both variable values or if you know that you really need to provide only `name` and the `greeting` default value will allow to resolve it using `name`, you can provide only `name`.
 
-The input parameter values are specified as simple `name=value` pairs in the `environment/default/env.properties`. 
+The input parameter values are specified as simple `name=value` pairs in the `tutorial/environments/default/env.properties`. 
 
-Open the file add the following line
+Open the file env.properties add the following line
 
 ```
 name=foo
 ```
 
-Apply the template:
+Save the change and then apply the template again:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -85,10 +87,11 @@ BUILD SUCCESSFUL
 Total time: 3 seconds
 ```
 
-If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
+**If you have not completed the steps of this tutorial stage:** use the following command to checkout stage-02a, which includes everything that needed to be done so far:
 
 ```bash
-[user@linuxbox tutorial]$ git checkout stage-02a -f
+[user@linuxbox tutorial]$git checkout stage-02a -f
+
 Switched to branch 'stage-02a'
 ```
 
@@ -119,7 +122,9 @@ environments:
     greeting: "Goodbye ${prev.name}, ${hello}, ${name}!!!" # different default
 ```
 
-Edit `environment/default/env.properties` and add the following lines:
+Save the changes to template.yaml
+
+Edit `environments/default/env.properties` and add the following lines:
 
 ```
 #default
@@ -134,9 +139,10 @@ name=foo
 #name=bar
 ```
 
-When no `environment.type` variable is not explicitly specified then it will to the value of `default`. If you want to choose a different environment type, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variables will get resolved.
+When an environment variable not explicitly defined (e.g. `environment.type`) then it will be set to the value of `default`. 
+If you want to be able to choose a different environment type, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variables will get resolved.
 
-Apply the template. If the variables are not resolved the run will fail:
+Save the changes to env.properties then apply the template. If the variables are not resolved the run will fail:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -161,7 +167,7 @@ Experiment with the different `environment.type` values and rerun the template u
 
 > Refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_environments.html%23) for more details on parameters resolution logic.
 
-If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
+**If you have not achieved the goals of this tutorial stage:** use the following command to checkout stage-02b, which includes everything that needed to be done so far:
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-02b -f
