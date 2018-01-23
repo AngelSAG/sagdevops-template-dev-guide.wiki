@@ -1,4 +1,4 @@
-> You likely will want to develop templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. 
+> You will want to develop flexible templates that can be used to provision multiple environment instances in **dev**, **test** and **production**. 
 
 Different environments will have to run on different hosts, use different resources, servers, and services. Such differences can be accounted for by designing flexible templates that use variables which can be set as input parameters at the time of template application.
 
@@ -97,7 +97,7 @@ Switched to branch 'stage-02a'
 
 ## Environment Types
 
-It often makes sense to have different defaults for different environment types. An environment type is just a concept that is easy to understand if you take **dev**, **test** and **production** environment types, but you can come up with different types of environments in your design. Command Central allows you to control variables definition and resolution based on specified environment type. This is how it works.
+It often makes sense to have different defaults for different environment types. An environment type is just a concept that is easy to understand if you take **dev**, **test** and **production** environment types, but you can come up with different types of environments in your design. Command Central allows you to control variables definition and resolution based on specified environment type. This is how it works:
 
 Open `templates/tutorial/template.yaml` in the editor and add additional `dev` and `test` environment types with new variables as shown below.
 
@@ -138,11 +138,13 @@ name=foo
 #hello=foo
 #name=bar
 ```
+Save the changes to env.properties.
 
-When an environment variable not explicitly defined (e.g. `environment.type`) then it will be set to the value of `default`. 
-If you want to be able to choose a different environment type, uncomment the respective `environment.type=*` line. Experiment with the different environment types and observe which variables will get resolved.
+If you want to be able to choose a different environment type, uncomment the respective `environment.type=*` line.
+When `environment.type` is not explicitly defined then it will be set to the value of `default`. 
 
-Save the changes to env.properties then apply the template. If the variables are not resolved the run will fail:
+If variables are not resolved then you will see the messages in the output saying '...There are unresolved variables in the provided properties...".
+For example, if you failed to provide values for 'name', 'greeting' and 'hello':
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -186,6 +188,7 @@ environment.type=test
 hello=foo1
 name=bar1
 ```
+Save the changes.
 
 2. Create `environment/test2/env.properties` with the following content:
 
@@ -195,6 +198,7 @@ environment.type=test
 hello=foo2
 name=bar2
 ```
+Save the changes.
 
 3. Apply template to provision environment instances `test1` and `test2` using their instance configuration files:
 
@@ -210,7 +214,7 @@ BUILD SUCCESSFUL
 Total time: 3 seconds
 ```
 
-If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far:
+**If you have not achieved the goals of this tutorial stage:** use the following command to checkout everything that needed to be done so far:
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-02c -f
@@ -219,4 +223,4 @@ Switched to branch 'stage-02c'
 
 ## Summary
 
-Congratulations! You have successfully developed a template that supports customization via parameters for different environment types. You also defined two environment instance configurations.
+Congratulations! You have successfully developed a composite template that supports customization via parameters for different environment types. You also defined two environment instance configurations.
