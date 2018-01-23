@@ -2,7 +2,7 @@
 
 ## Getting Ready
 
-> The seed installer used to bootstrap Command Central itself is automatically saved and allows you to bootstrap remote installations of the _same version and operating system_ as the Command Central server.
+> The seed installer used to bootstrap Command Central itself is automatically saved. This enables you to bootstrap remote installations of the _same version and operating system_ as the Command Central server.
 
 Double check that you already have at least one bootstrap installer for your local OS: 
 
@@ -12,6 +12,8 @@ Name                         Version Platform  Size(MB)
 cc-def-10.1-fix5-lnxamd64.sh    10.1 lnxamd64      1104
 ```
 
+Note: if you get an error running 'sagcc' commands, open a new Git command window (As Administrator on Windows) and try again. 
+
 The Command Central bootstrap installer comes with several advantages over auto-generated SPM bootstrap installers that were used in older versions of Command Central:
 
 * It does not require Java on the target system
@@ -20,14 +22,14 @@ The Command Central bootstrap installer comes with several advantages over auto-
 
 ## Local Dev Installation Bootstrap
 
-Let's start with local node bootstrap process which is the easiest option with no dependencies.
+Let's start with local node bootstrap process which is the easiest option with no dependencies. Here's a summary of steps to perform:
 
 1. Open `templates/tutorial/template.yaml` in the text editor and modify `version:` to be `0.3` to denote the change we're making and a comment to the `changes:` list.
 2. Managed installations called nodes are defined via `nodes:` section which we need to add first. Global defaults for any nodes are defined under `default:/default:` section. Node-specific properties can be customized using `default:/<nodeAlias>:` section. A boilerplate definition including conventional variable names is shown below.
 3. For nodes to be bootstrapped they have to be mapped to a layer. Layer is a set of runtimes setup _in the same way_ using the same set of inline templates. The layers are defined using `layers:` section and must have unique aliases.
 4. Layers are then mapped to the nodes using `provision:` section which maps each layer to the list of nodes it should be provisioned on. In our case, we map `management` layer to a single `spm.alias` node.
 
-This is how the template now looks like:
+To implement the above steps, modify your tutorial template.yaml file to look like what you see below (**Note:** To speed up your tutorial development you can also copy the template below and paste it into your template.yaml file HOWEVER, make sure you understand the template. It's also not necessary to enter the comment beside each variable for the tutorial, but it is highly recommended in your real template development)
 
 ```yaml
 alias: tutorial
@@ -65,7 +67,9 @@ provision:                                         # PROVISIONing mapping of lay
     management: ${spm.alias}                       # management layer is single node
 ```
 
-Depending on your operating system you will need to use different `cc.installer` and `install.dir` values. Here are reasonable defaults that you need to specify in your `environment/default/env.properties` configuration file.
+Save the changes to the template.yaml file.
+
+Depending on your operating system you will need to use different `cc.installer` and `install.dir` values. Here are reasonable default variables that you need to specify in your `environment/default/env.properties` configuration file.
 
 ```
 install.dir=${user.home}/sag/${spm.alias}
@@ -85,10 +89,19 @@ Modify relevant values for your local OS and available installers.
 **IMPORTANT:**
   
 1. Make sure you use a `cc.installer` file that exists in the `${CCE_HOME}/profiles/CCE/data/installers/` folder 
+
+Note: as mentioned above, you can also determine the files that exist for your local OS by running the following 'sagcc' command:
+
+```bash
+[user@linuxbox tutorial]$ sagcc list provisioning bootstrap installers
+Name                         Version Platform  Size(MB)        
+cc-def-10.1-fix5-lnxamd64.sh    10.1 lnxamd64      1104
+```
 2. Make sure `install.dir` path is a folder that the user account that runs Command Central has write access and that this folder does not exist yet!
+
 3. Make sure `spm.port` value is unique and not used by any other local process, including CCE/SPM itself.
 
-Apply the template. You can monitor the installation progress using Web UI Jobs view. It till take several minutes to complete.
+Apply the template using 'ant up' as shown below. You can monitor the installation progress using Command Central Web UI Jobs view. It till take several minutes to complete.
 
 ```bash
 [user@linuxbox tutorial]$ ant up
