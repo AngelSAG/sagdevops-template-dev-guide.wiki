@@ -140,7 +140,8 @@ name=foo
 ```
 Save the changes to env.properties.
 
-If you want to be able to choose a different environment type, uncomment the respective `environment.type=*` line.
+If you want to be able to use a different environment type, uncomment the respective `environment.type=*` line AND variables defined for that environment type. For example, if you want to use environment type 'test' then uncomment variables: environment.type=test, hello=foo and name=bar.
+
 When `environment.type` is not explicitly defined then it will be set to the value of `default`. 
 
 If variables are not resolved then you will see the messages in the output saying '...There are unresolved variables in the provided properties...".
