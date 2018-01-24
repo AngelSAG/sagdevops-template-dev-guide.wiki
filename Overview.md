@@ -21,7 +21,7 @@ http://ant.apache.org/manual/install.html
 
 2. Install a Git client
 
-To follow this tutorial you will need a Git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using code branches of this GitHub project.
+To follow this tutorial you will need a Git client and very basic git knowledge. The tutorial is created in steps which can be directly referenced using code branches of this GitHub project.You should also have basic knowledge & experience using Command Central CLI (Command Line Interface) and Web UI.
 
 3. Install and configure Command Central server on your local workstation and configure it with project directory structure, required credentials, repositories, and licenses to run the tutorial, you will need:
 
