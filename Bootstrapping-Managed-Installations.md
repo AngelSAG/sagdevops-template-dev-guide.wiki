@@ -29,7 +29,7 @@ Let's start with local node bootstrap process which is the easiest option with n
 3. For nodes to be bootstrapped they have to be mapped to a layer. Layer is a set of runtimes setup _in the same way_ using the same set of inline templates. The layers are defined using `layers:` section and must have unique aliases.
 4. Layers are then mapped to the nodes using `provision:` section which maps each layer to the list of nodes it should be provisioned on. In our case, we map `management` layer to a single `spm.alias` node.
 
-To implement the above steps, modify your tutorial template.yaml file to look like what you see below (**Note:** To speed up your tutorial development you can also copy the template below and paste it into your template.yaml file HOWEVER, make sure you understand the template. It's also not necessary to enter the comment beside each variable for the tutorial, but it is highly recommended in your real template development)
+To implement the above steps, modify your tutorial template.yaml file to look like what you see below...
 
 ```yaml
 alias: tutorial
