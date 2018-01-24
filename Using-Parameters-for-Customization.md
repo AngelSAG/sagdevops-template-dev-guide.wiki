@@ -20,6 +20,8 @@ changes:
 1. Add `environments:` section with `default:` subsection where we can add our variables that can be controlled via input parameters
 2. Add `name` and `greeting` variables as the following:
 
+**Note:** To save on typing and to speed up your tutorial development, you can also copy the template code shown below and paste it into your template.yaml file HOWEVER, make sure you understand the template. It's also not necessary to enter the comment beside each variable for the tutorial, but it is highly recommended, in your real template development.
+
 ```yaml
 alias: tutorial
 description: How to add parameters
