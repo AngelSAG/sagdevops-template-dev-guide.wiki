@@ -87,7 +87,7 @@ install.dir=${user.home}/sag/${spm.alias}
 
 ```
 
-Modify relevant values for your local OS and available installers.
+Uncomment relevant variables for your local OS and available installers. Modify values as necessary. Comment the variables you don't need.
 
 **IMPORTANT:**
   
