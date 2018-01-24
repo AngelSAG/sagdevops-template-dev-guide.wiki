@@ -1,8 +1,9 @@
-We have an empty managed installation online. We can now start installing products on top. We will start with customizing SPM itself by installing specific product plugins first. Product SPM plugins are installed automatically when a parent product is installed, but for this tutorial, we'll do it explicitly.
+At this point in the tutorial, you have an empty managed installation and it is online. Next you can start installing products in this installation. 
+You will start with customizing the SPM by installing specific product plugins. SPM product plugins are installed automatically when a parent product is installed, but for this tutorial, we'll do it explicitly.
 
 ## Repositories
 
-if you used automated Command Central setup, you already have repositories. Double check by running this command:
+Since you used automated Command Central setup, repositories have already been defined in Command Central. Double check by running this command:
 
 ```bash
 [user@linuxbox tutorial]$ sagcc list repository products
@@ -20,10 +21,12 @@ webMethods-9.9  MASTER      9.9 ALL
 
 ## Install Product SPM Plugins
 
-To install product plugins we need to define plugins template and link it to our management layer.
+To install product plugins you need to define a plugins template and link it to the management layer.
 
-1. Edit `templates/tutorial/template.yaml` and add new `templates:` section with a template alias called plugins which has `products:` section.
-2. Then add product plugin ids to the `products:` section. 
+1. Edit `templates/tutorial/template.yaml` and change the version to 0.4 and add a description to the change list.
+2. Add new `templates:` section with a template alias called plugins which has `products:` section.
+3. Then add product plugin ids to the `products:` section. 
+4. In the `layers: management:` section, specify the productRepo and templates to use for this layer.
 
 > To find out product ids use [Command Central Web UI Repositories ](https://sergeis-macbook-pro.local:8091/cce/web/#repositoryContents:/products/products-10.1) or run `sagcc` command:
 
@@ -31,7 +34,7 @@ To install product plugins we need to define plugins template and link it to our
 [user@linuxbox tutorial]$ sagcc list repository products content products-10.1 | grep spm
 ```
 
-The template now looks like this:
+The template should now look like this:
 
 ```yaml
 alias: tutorial
@@ -80,13 +83,15 @@ provision:                                         # PROVISIONing mapping of lay
 ```
 
 Edit `environments/default/env.properties` and add a `repo.product=products-10.1` parameter. Make sure it points to the repository you have and matches the release version of the target managed installation.
-Use the other values from previous steps to bootstrap the nodes.
+Use the values for install.dir and cc.installer from previous steps to bootstrap the nodes.
 
 ```
 install.dir=${user.home}/sag/${spm.alias}
 cc.installer=cc-def-10.1-fix5-lnxamd64.sh
 repo.product=products-10.1
 ```
+
+Save the changes to template.yaml and env.properties.
 
 Apply the template:
 
