@@ -47,7 +47,7 @@ environments:
     spm.port:     8192                             # SPM connection port
     spm.alias:    dev${spm.port}                   # SPM alias
  
- nodes:                                            # NODES definition
+nodes:                                             # NODES definition
   default:                                         # defaults for any environment type
     default:                                       # default node definition
       port: ${spm.port}                            # SPM connection HTTP/S port
