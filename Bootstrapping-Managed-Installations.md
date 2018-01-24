@@ -72,16 +72,19 @@ Save the changes to the template.yaml file.
 Depending on your operating system you will need to use different `cc.installer` and `install.dir` values. Here are reasonable default variables that you need to specify in your `environment/default/env.properties` configuration file.
 
 ```
+# Default for *nix
 install.dir=${user.home}/sag/${spm.alias}
 
-# Defaults for Windows
-# cc.installer=cc-def-10.1-fix5-w64.zip 
- 
 # Defaults for Linux
 # cc.installer=cc-def-10.1-fix5-lnxamd64.sh
  
 # Defaults for Mac
 # cc.installer=cc-def-10.1-fix5-osx.sh
+
+# Defaults for Windows
+# cc.installer=cc-def-10.1-fix5-w64.zip 
+# install.dir=C:\\Users\\${user.name}\\sag\\${spm.alias}
+
 ```
 
 Modify relevant values for your local OS and available installers.
