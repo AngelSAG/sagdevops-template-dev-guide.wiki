@@ -98,7 +98,7 @@ animals:
     - Bird
 ```
 
-Also, many editors have the ability to automatically replace a tab with a space.
+Also, many editors have the ability to automatically replace a tab with a space. For example, in Notepad++ turn on 'Replace by space' in Settings -> Preferences -> Language.
 
 3. Case-Sensitive
 
