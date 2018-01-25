@@ -5,12 +5,12 @@ Now that we have our management layer setup and updated with the latest fixes we
 Let's add two more layers of products and fixes.
 
 1. Open `templates/tutorial/template.yaml` in the text editor
-2. Add `messaging` and `integration` layers using `is` and `um` templates respectively
+2. Add `messaging` and `integration` layers using `um` and `is` templates respectively
 3. Add Integration Server and Universal Messaging product IDs to the templates' `products:` list. 
 
-> To find out product IDs open [Command Central Web UI Repository content view](https://sergeis-macbook-pro.local:8091/cce/web/#repositoryContents:/products/products-10.1)
+> To find out product IDs, open Command Central Web UI and select Repositories. On the Products tab, open repository products-10.1. Make sure you also select the OS you are using from the drop-down list. For example, the ID for IS is integrationServer and the ID for UM is NUMRealmServer. 
 
-You can also use these commands:
+You can also use these commands to find out the IDs:
 ```bash
 sagcc get repository products content products-10.1 | grep "Integration Server | Server"
 sagcc get repository products content products-10.1 | grep "Universal Messaging | Realm Server"
@@ -18,7 +18,7 @@ sagcc get repository products content products-10.1 | grep "Universal Messaging 
 
 4. Add both layers to the `provision` section and map to the same spm.alias variable
 
-The template looks like this:
+The template should look like this:
 
 ```yaml
 alias: tutorial
@@ -99,19 +99,19 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-When the template completes the requested products will show up under Products tab and fixes under Fixes tab in the [Web UI](https://localhost:8091/cce/web/#installationOverview:ALL/dev8192/1)
+When the template completes, the target installation (e.g. dev8192) will now contain the requested (& dependent) products and the product fixes. You can view these in the target installation (tab) within the Command Central Web UI (Products tab and Fixes tab).
 
 ## Product and Fix Ids
 
-You can list the product IDs using the `sagcc list repository products content` command or by selecting the `Show ID Column` checkbox when viewing the contents of a product repository in the Web UI.
+You can list the product IDs using the `sagcc list repository products content _repo_name_` command or by selecting the `Show ID Column` checkbox when viewing the contents of a product repository in the Web UI.
 
-> To find out if a particular product installation is supported see [Command Central Supportability Matrix](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/command_central_supported_features_matrix.pdf)
+> To find out if a particular product installation is supported see [Command Central Supportability Matrix](https://documentation.softwareag.com/webmethods/wmsuites/Command_Central_Supported_Features_Matrix.pdf)
 
-You can list the fix IDs using the `sagcc list repository fixes content` or by selecting the `Show Fix Name Column` checkbox when viewing the contents of a fix repository in the Web UI. If you set `fixes: ALL`, Command Central installs all fixes from the fix repository that are applicable to the currently installed products.
+You can list the fix IDs using the `sagcc list repository fixes content _repo_name_` or by selecting the `Show Fix Name Column` checkbox when viewing the contents of a fix repository in the Command Central Web UI. If you set `fixes: ALL` in the template, Command Central installs all fixes from the fix repository that are applicable to the currently installed products.
 
 **IMPORTANT:**
 
-1. Always double check the product IDs for the release version you're using as they sometimes change from release to release
+1. Always double check the product IDs for the release version you're using as they sometimes change from release to release.
 2. Only webMethods 9.8+ products can be installed using Command Central composite templates and CLI. Older releases are not supported.
 
 ## Experiment
