@@ -89,7 +89,7 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-Installed fixes are listed on Fixes tab in the [Command Central Web UI](https://localhost:8091/cce/web/#installationOverview:ALL/dev8192/2)
+You can verify the product fixes were installed by opening the Command Central Web UI. Select dev8192 in the Installations tab. Then select the Fixes tab and you will the fixes that were installed.
 
 ## Summary
 
