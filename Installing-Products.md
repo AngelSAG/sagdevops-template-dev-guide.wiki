@@ -1,5 +1,7 @@
 At this point in the tutorial, you have an empty managed installation and it is online. Next you can start installing products in this installation. 
-You will start with customizing the SPM by installing specific product plugins. SPM product plugins are installed automatically when a parent product is installed, but for this tutorial, we'll do it explicitly.
+You will start with customizing the SPM by installing specific product plugins. 
+
+SPM product plugins are installed automatically when a parent product is installed, but for this tutorial, we'll do it explicitly.
 
 ## Repositories
 
@@ -17,15 +19,18 @@ webMethods-9.12 MASTER     9.12 ALL
 webMethods-9.9  MASTER      9.9 ALL
 ```
 
-> For manual repository configuration please see [Command Central documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/ta-connect_to_sag_repos.html#).
+> For information on how to do manual repository configuration please see [Command Central documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/ta-connect_to_sag_repos.html#).
 
 ## Install Product SPM Plugins
 
 To install product plugins you need to define a plugins template and link it to the management layer.
 
 1. Edit `templates/tutorial/template.yaml` and change the version to 0.4 and add a description to the change list.
+
 2. Add new `templates:` section with a template alias called plugins which has `products:` section.
+
 3. Then add product plugin ids to the `products:` section. 
+
 4. In the `layers: management:` section, specify the productRepo and templates to use for this layer.
 
 > To find out product ids use [Command Central Web UI Repositories ](https://sergeis-macbook-pro.local:8091/cce/web/#repositoryContents:/products/products-10.1) or run `sagcc` command:
@@ -101,6 +106,9 @@ Apply the template:
 BUILD SUCCESSFUL
 Total time: ....
 ```
+
+You can verify the product plugins were installed by opening the Command Central Web UI, select dev8192 in the Installations tab.  In the search field on the Products tab, type **plug**. You should see the plugins for Integration Server and Universal Messaging.
+
 
 ## Summary
 
