@@ -52,3 +52,16 @@ ant up –Denv=tutorial
 The setup process may take up to an hour or more.
 
 For more details, refer to [SoftwareAG/sagdevops-cc-server](https://github.com/SoftwareAG/sagdevops-cc-server/blob/release/101oct2017/README.md)
+
+Note: at this point Command Central is installed to C:\Users\Training\sag\cc
+Windows services were created for Software AG Command Central Server 10.1 and Software AG Platform Manager 10.1. Both are started automatically.
+On Windows, shortcuts are created to SoftwareAG -> Command Central 10.1 and 
+Database Component Configurator tool. Also, cc.properties is created and configured in C:\Users\Training\.sag
+
+## Open CC Web UI and verify installation
+
+In a web browser open the Command Central Web UI at https://localhost:8091/cce/web
+
+Login in with user Administrator and password manage.
+
+Navigate to the Installations page and Installations tab. You should see an installation calle "Local". This is the connection to the Command Central installation. The "Local" installation has two Instances: CCE and SPM.
