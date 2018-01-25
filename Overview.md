@@ -8,7 +8,7 @@ The composite template uses declarative language as its core but also enables yo
 
 Software AG will provide a Web-based tool for composite template development in a future release, but until such a tool is available, templates can be developed using a YAML-enabled text editor and Command Central command line tools.
 
-## Getting Ready
+## Getting Started
 
 You need Windows, Mac or Linux workstation with **the Internet access** and credentials for SAG Software Download Center, plus 20 GB of free disk space.
 
