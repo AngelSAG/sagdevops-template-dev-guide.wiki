@@ -120,7 +120,7 @@ Add one or more supported products to the `is` template. For example, add IS JDB
 
 ## Summary
 
-Congratulations! You've installed main products and applied fixes to them.
+Congratulations! You've installed core products and applied fixes to them.
 
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
 
