@@ -1,4 +1,4 @@
-Some products including Integration Server and Universal Messaging support multiple instances. When you install these products using Command Central you don't get instances created. You have an opportunity to create a fully customized instance based on the environment instance configuration.
+Some products including Integration Server and Universal Messaging support multiple instances. When you install these products using Command Central you do not get instances created. You have an opportunity to create a fully customized instance based on the environment instance configuration.
 
 To find out what products support instance management you can use the following CC CLI command:
 
@@ -18,11 +18,17 @@ where dev8192 is the node alias for the managed installation.
 
 We will need a valid Integration Server and Universal Messaging licenses to import into Command Central and then use when runtime instances are created.
 
-1. Open [Command Central Web UI License Keys view](https://locahost:8091/cce/web/#licensing:) and Use + icon to import license files.
+1. Open the Command Central Web UI and go to Licensing. Use + icon to import license files.
 
 **Note:** keys are not included with the tutorial. For core products you intend to install that require a license key (e.g. IS and UM) you will need to import your own license key file(s).
 
-2. Open `template/tutorial/template.yaml` in the text editor and add `licenses:` sections with `<targetFilePath> : <licenseKeyAlias>` pairs like this:
+2. Open `template/tutorial/template.yaml` in the text editor. 
+
+Modify version: to be 0.7 to denote the change we're making.
+
+Add a comment to the changes: list (e.g. "- 0.7 Added licenses and runtime instances"). 
+
+3. Add `licenses:` sections with `<targetFilePath> : <licenseKeyAlias>` pairs like this:
 
 ```yaml
 templates:                                         # TEMPLATES definition
@@ -44,16 +50,17 @@ This will copy specified licenses from Command Central repository to the target 
 
 ## Defining Runtime Instances
 
-1. Open `template/tutorial/template.yaml` in the text editor.
-2. Add `inst1:` under `integrationServer:` to create inst1 IS instance. Use `license.file` instance configuration property
+1. While in `template/tutorial/template.yaml`, add `inst1:` under `integrationServer:` to create inst1 IS instance. Use `license.file` instance configuration property
 to point to IS license file location from the `licenses:` section.
+
 3. Repeat the same for `inst1:` instance under `NUMRealmServer:` but use UM-specific instance configuration properties.
+
 4. Add other required instance configuration properties to both IS and UM instances.
 
 > Please refer to [Command Central Documentation](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fre-composite_template_def_inline_templates.html%23)
 for more details how to create instances.
 
-The template now looks like this:
+The template should now look like this:
 
 ```yaml
 alias: tutorial
@@ -145,6 +152,7 @@ provision:                                         # PROVISIONing mapping of lay
 ## Adding Environment Instance Configuration Properties
 
 Edit `environment/default/env.properties` and add `is.license.key=` and `um.license.key=` to point the respective aliases in the Command Central license repository.
+Remember, the alias names can be found on the Licensing page in the Command Central Web UI.
 
 ```bash
 install.dir=${user.home}/sag/${spm.alias}
@@ -174,6 +182,8 @@ The new elements are the two license key alias variables!
 * Universal Messaging will be functional with the default evaluation license.
 * Integration Server will only run for 30 minutes and then shut down.
 
+Save the changes made to template.yaml and env.properties.
+
 Apply the template:
 
 ```bash
@@ -183,10 +193,10 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
-When the job successfully completes the Web UI will show two new instances under [Instances tab](https://localhost:8091/cce/web/#environment:ALL/t/0), up and running and having your licenses applied.
+When the job successfully completes the Command Central Web UI will show two new instances under the Instances tab (IS_inst1 and Universal-Messaging-inst1). These instances will be up and running and have your licenses applied.
 
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far.
-Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
+**Note:** Before you do the checkout, take note of modifications you made to `environment/default/env.properties` because the version that you check out will overwrite them.
 
 ```bash
 [user@linuxbox tutorial]$ git checkout stage-07 -f
@@ -203,7 +213,7 @@ You have several options for discovering these parameters:
 
 2. Consult [Command Central Template Library](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates)
 
-3. Create product instance using Command Central Web UI and then request its properties using `sagcc get instances nodeAlias instanceId`. For example for our instances it would look like this:
+3. Create product instance using Command Central Web UI and then request its properties using `sagcc get instances nodeAlias instanceId`. For example, for our instances it would look like this:
 
 ```bash
 [user@linuxbox tutorial]$ sagcc get instances dev8192 Universal-Messaging-inst1
@@ -234,4 +244,4 @@ db.password=APP
 
 ## Summary
 
-Congratulations! You've successfully created instances of the core products.
+Congratulations! You've successfully created instances of the core products Integration Server and Universal Messaging.
