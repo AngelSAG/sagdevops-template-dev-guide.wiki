@@ -19,6 +19,9 @@ where dev8192 is the node alias for the managed installation.
 We will need a valid Integration Server and Universal Messaging licenses to import into Command Central and then use when runtime instances are created.
 
 1. Open [Command Central Web UI License Keys view](https://locahost:8091/cce/web/#licensing:) and Use + icon to import license files.
+
+**Note:** keys are not included with the tutorial. For core products you intend to install that require a license key (e.g. IS and UM) you will need to import your own license key file(s).
+
 2. Open `template/tutorial/template.yaml` in the text editor and add `licenses:` sections with `<targetFilePath> : <licenseKeyAlias>` pairs like this:
 
 ```yaml
