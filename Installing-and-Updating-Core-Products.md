@@ -8,7 +8,7 @@ Let's add two more layers of products and fixes.
 2. Add `messaging` and `integration` layers using `um` and `is` templates respectively
 3. Add Integration Server and Universal Messaging product IDs to the templates' `products:` list. 
 
-> To find out product IDs, open Command Central Web UI and select Repositories. On the Products tab, open repository products-10.1. Make sure you also select the OS you are using from the drop-down list. For example, the ID for IS is integrationServer and the ID for UM is NUMRealmServer. 
+> To find out product IDs, open Command Central Web UI and select Repositories. On the Products tab, select the repository you will be using (e.g. products-10.1). Make sure you also select the OS you are using from the drop-down list. For example, the ID for IS is integrationServer and the ID for UM is NUMRealmServer. 
 
 You can also use these commands to find out the IDs:
 ```bash
@@ -120,7 +120,7 @@ Add one or more supported products to the `is` template. For example, add IS JDB
 
 ## Summary
 
-Congratulations! You've installed core products and applied fixes to them.
+Congratulations! You've installed two of the DBP core products, Integration Server and Universal Messaging AND fixes were applied for these products..
 
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
 
