@@ -1,11 +1,13 @@
-At this point in the tutorial, you have an empty managed installation and it is online. Next you can start installing products in this installation. 
+At this point in the tutorial, you have an empty managed installation and it is online. Before the core products can be installed, the appropriate SPM product plugin must be installed. 
 You will start with customizing the SPM by installing specific product plugins. 
 
-SPM product plugins are installed automatically when a parent product is installed, but for this tutorial, we'll do it explicitly.
+SPM product plugins are installed automatically when a parent product is installed*, but for this tutorial, we'll do it explicitly. 
+
+*Note:As of v10.1, the Apama plugin does not get installed automatically. The plugins get installed for the rest of the products that Command Central supports.
 
 ## Repositories
 
-Since you used automated Command Central setup, repositories have already been defined in Command Central. Double check by running this command:
+Since you used the automated Command Central setup, repositories have already been defined in Command Central. Double check by running this command:
 
 ```bash
 [user@linuxbox tutorial]$ sagcc list repository products
