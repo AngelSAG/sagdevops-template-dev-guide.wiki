@@ -12,7 +12,9 @@ dev8192         PIECore                 Infrastructure | Integration Core       
 
 where dev8192 is the node alias for the managed installation.
 
-> Product instance management requires corresponding product SPM Plugin. Most products install SPM Plugin automatically, but not all. Ensure you have required plugins installed.
+> Product instance management requires corresponding product SPM Plugin. Most products install SPM Plugin automatically, but not all. Ensure you have required plugins installed. 
+
+> **Reminder:** To find out if the SPM plugin was installed for the product in question, open the Command Central Web UI and go into the product repository view. Select the repository you will be using, then find the product in the list. Use the gear menu “Show Product Dependencies” and search for SPM. If SPM is in the list, then you do NOT have to explicitly install it.
 
 ## Providing Licenses
 
@@ -20,13 +22,11 @@ We will need a valid Integration Server and Universal Messaging licenses to impo
 
 1. Open the Command Central Web UI and go to Licensing. Use + icon to import license files.
 
-**Note:** keys are not included with the tutorial. For core products you intend to install that require a license key (e.g. IS and UM) you will need to import your own license key file(s).
+**Note:** license file are not included with this tutorial. For core products you intend to install that require a license key (e.g. IS and UM) you will need to import your own license key file(s).
 
 2. Open `template/tutorial/template.yaml` in the text editor. 
 
-Modify version: to be 0.7 to denote the change we're making.
-
-Add a comment to the changes: list (e.g. "- 0.7 Added licenses and runtime instances"). 
+Modify version: to be 0.7 to denote the change we're making in the changes: (e.g. "- 0.7 Added licenses and runtime instances"). 
 
 3. Add `licenses:` sections with `<targetFilePath> : <licenseKeyAlias>` pairs like this:
 
@@ -179,8 +179,8 @@ The new elements are the two license key alias variables!
 
 > If you don't have license files you can comment out license related template sections and properties.
 
-* Universal Messaging will be functional with the default evaluation license.
-* Integration Server will only run for 30 minutes and then shut down.
+> * Universal Messaging will be functional with the default evaluation license.
+> * Integration Server will only run for 30 minutes and then shut down.
 
 Save the changes made to template.yaml and env.properties.
 
