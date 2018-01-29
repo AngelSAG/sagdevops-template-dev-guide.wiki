@@ -1,9 +1,8 @@
 At this point in the tutorial, you have an empty managed installation and it is online. Before the core products can be installed, the appropriate SPM product plugin must be installed. 
-You will start with customizing the SPM by installing specific product plugins. 
 
-SPM product plugins are installed automatically when a parent product is installed*, but for this tutorial, we'll do it explicitly. 
+In most cases* an SPM and SPM product plugin are installed automatically when a parent product is installed but for this tutorial, you'll do it explicitly. 
 
-*Note:As of v10.1, the Apama plugin does not get installed automatically. The plugins get installed for the rest of the products that Command Central supports.
+*Note:To find out if the SPM plugin will be installed for the product in question, open the Command Central Web UI and go into the product repository view. Select the repository you will be using, then find the product in the list. Use the gear menu “Show Product Dependencies” and search for SPM. If SPM is in the list, then you do NOT have to explicitly install it.
 
 ## Repositories
 
@@ -35,7 +34,7 @@ To install product plugins you need to define a plugins template and link it to 
 
 4. In the `layers: management:` section, specify the productRepo and templates to use for this layer.
 
-> To find out product ids use [Command Central Web UI Repositories ](https://sergeis-macbook-pro.local:8091/cce/web/#repositoryContents:/products/products-10.1) or run `sagcc` command:
+> To find out product ids use the Command Central Web UI and go to Repositories tab. Click on the link for the product repository you will be using (e.g. products-10.1) OR or run `sagcc` command:
 
 ```bash
 [user@linuxbox tutorial]$ sagcc list repository products content products-10.1 | grep spm
@@ -114,7 +113,7 @@ You can verify the product plugins were installed by opening the Command Central
 
 ## Summary
 
-Congratulations! You have installed new products on your dev8192 node using your template.
+Congratulations! You'v seen how to explicitly install SPM product plugins for Integration Server and Universal Messaging using a template. Remember, in most cases this will be done for you automatically during installation of core product(s). 
 
 If you have problems achieving the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you check out will overwrite them.
 
