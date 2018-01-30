@@ -1,4 +1,4 @@
-The created instances have default out of the box configuration, other than ports and licenses that we provided. This is a good starting point, but you want to customize the configuration based on your application requirements.
+The created instances have default out of the box configuration, except for the ports and licenses that you provided. This is a good starting point, but you will want to customize the configuration based on your application requirements.
 
 > The best way to customize products configuration is to perform the necessary configuration on a **live runtime instance using CC Web UI** and capture it into the template.
 
@@ -16,21 +16,36 @@ Here is the generalized process which can be done using Command Central Web UI a
 8. Use Command Central Web UI Configuration Compare view to confirm desired results
 9. Repeat for all configurations
 
-> Each product configuration support greatly depends on product SPM Plugin capabilities. Information about the supported configuration can be found in the [Command Central Supportability Matrix](http://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/install-upgrade-webhelp/command_central_supported_features_matrix.pdf)
+> The product configuration support for each product varies and depends on the product's SPM Plugin capabilities. Information about the supported configuration can be found in the [Command Central Supportability Matrix](https://documentation.softwareag.com/webmethods/wmsuites/Command_Central_Supported_Features_Matrix.pdf)
 
-## Configuring Memory using Web UI
+## Example: Configuring Memory using Web UI
 
 Let's configure Integration Server and Universal Messaging memory.
 
 1. Ensure both Integration Server and Universal Messaging instances are running. If not, start them using CC Web UI and wait until they are both up and return ONLINE status.
+
 2. Open IS-inst1 component Configuration tab and select [Memory](https://localhost:8091/cce/web/#rtoverview:ALL/dev8192/OSGI-IS_inst1/dev8192-OSGI-IS_inst1/1/COMMON-MEMORY) configuration. 
 NOTE: if you don't see Memory configuration there, use browser refresh icon and/or refresh icon on the configuration screen.
-3. Click Edit button and change initial and maximum size to be lower than default ones. After saving the configuration, click the **Export** button to get the configuration as YAML template fragment. 
-4. Include the exported configuration into your template for the given instance runtime component id, configuration type id and configuration instance id in the following form:
-5. Replace values for memory configuration with variables that can be set at runtime
-6. Repeat the same process for Universal Messaging instance memory configuration.
 
-The final template with memory configuration for IS and UM instances looks like this:
+3. Make a note of the values for "Initial heap size" and "Maximum heap size". Click Edit button and change initial and maximum size to be lower than default ones. Apply/Save the configuration change.
+
+**Note:** At this point, you manually used the Command Central Web UI to change the memory configuration values for the IS instance and UM instance. 
+
+## Example: Configuring Memory using template(s) and property file(s)
+
+You may want to automate changing configuration using templates. Continue with the next steps to see how you can do this.
+
+4. Click the **Export** button to get the Memory configuration as YAML template fragment. 
+
+5. Edit the template.yaml file. Change version: to 0.8 and add a reason (e.g. - 0.8 Added configurations) to the the changes: list.
+
+6. Copy the exported (YAML) configuration into your template for the given instance runtime component id, configuration type id and configuration instance id.
+
+7. Replace values for memory configuration with variables that can be set at runtime
+
+8. Repeat the above steps for Universal Messaging instance memory configuration.
+
+The final template with memory configuration for IS and UM instances should look like this:
 
 ```yaml
 alias: tutorial
@@ -137,7 +152,13 @@ provision:                                         # PROVISIONing mapping of lay
     integration: ${spm.alias}                      # integration layer is single node
 ```
 
-Go to the `environment/default/env.properties` and provide values for `*.memory.*` properties to test the configuration. For the all other settings - keep the configuration values from the previous stages.
+Edit the `environment/default/env.properties` and provide values for `*.memory.*` properties to test the configuration.
+Set the init and max memory values to the original parameter values (before you saved the changes in the Web UI). For the all other settings - keep the configuration values from the previous stages.
+
+The final env.properties file should look like this:
+
+**Note:** Keep in mind the values for your parameters may be different depending on your operating system, installation location and/or instance names.
+
 
 ```bash
 install.dir=${user.home}/sag/${spm.alias}
@@ -157,15 +178,16 @@ is.license.key=YOUR_LICENSE_KEY
 um.license.key=YOUR_LICENSE_KEY
 
 # customize memory configurations for your environment
-is.memory.init=128
-is.memory.max=256
-um.memory.init=512
-um.memory.max=512
+is.memory.init=256
+is.memory.max=1024
+um.memory.init=1024
+um.memory.max=1024
 ```
+Save the changes to template.yaml and env.properties.
 
 ## Testing Configuration
 
-You can test configuration by re-applying the template to your current setup with different parameter values. For example, we can change memory settings just a bit from the default values in our template.
+To verify that the template with property file changes the memory for the Integration Serve and Universal Messaging realm, apply the template using the following command:
 
 ```bash
 [user@linuxbox tutorial]$ ant up
@@ -185,7 +207,7 @@ Switched to branch 'stage-08a'
 
 Configure default Messaging IS_UM_CONNECTION alias with valid UM URL
 
-**IMPORTANT:**
+**REMINDER:**
 
 1. Property names that start with @ need to be quoted.
 2. Property values that numbers, booleans or simple text do not have to be quoted
