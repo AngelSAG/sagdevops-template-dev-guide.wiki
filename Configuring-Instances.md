@@ -1,6 +1,6 @@
 The created instances have default out of the box configuration, except for the ports and licenses that you provided. This is a good starting point, but you will want to customize the configuration based on your application requirements.
 
-> The best way to customize products configuration is to perform the necessary configuration on a **live runtime instance using CC Web UI** and capture it into the template.
+> The best way to customize products configuration using composite templates is to first perform the necessary configuration on a **live runtime instance using Command Central Web UI** and capture it into the template.
 
 Here is the generalized process which can be done using Command Central Web UI and CLI.
 
@@ -14,24 +14,24 @@ Here is the generalized process which can be done using Command Central Web UI a
 6. Cleanup and parameterize the configuration definition as necessary
 7. Test by applying the template to another installation or instance
 8. Use Command Central Web UI Configuration Compare view to confirm desired results
-9. Repeat for all configurations
+9. Repeat for other configurations
 
 > The product configuration support for each product varies and depends on the product's SPM Plugin capabilities. Information about the supported configuration can be found in the [Command Central Supportability Matrix](https://documentation.softwareag.com/webmethods/wmsuites/Command_Central_Supported_Features_Matrix.pdf)
 
 ## Example: Configuring Memory using Web UI
 
-Let's configure Integration Server and Universal Messaging memory.
+Let's configure Integration Server and Universal Messaging memory using the CC Web UI.
 
 1. Ensure both Integration Server and Universal Messaging instances are running. If not, start them using CC Web UI and wait until they are both up and return ONLINE status.
 
 2. Open IS-inst1 component Configuration tab and select [Memory](https://localhost:8091/cce/web/#rtoverview:ALL/dev8192/OSGI-IS_inst1/dev8192-OSGI-IS_inst1/1/COMMON-MEMORY) configuration. 
 NOTE: if you don't see Memory configuration there, use browser refresh icon and/or refresh icon on the configuration screen.
 
-3. Make a note of the values for "Initial heap size" and "Maximum heap size". Click Edit button and change initial and maximum size to be lower than default ones. Apply/Save the configuration change.
+3. Take note of the values for "Initial heap size" and "Maximum heap size". Click Edit button and change initial and maximum size to be lower than default ones. Apply/Save the configuration change.
 
-**Note:** At this point, you manually used the Command Central Web UI to change the memory configuration values for the IS instance and UM instance. 
+**Note:** At this point, you manually used the CC Web UI to change the memory configuration values for the IS instance. 
 
-## Example: Configuring Memory using template(s) and property file(s)
+## Continuing example: Configuring Memory using template(s) and property file(s)
 
 You may want to automate changing configuration using templates. Continue with the next steps to see how you can do this.
 
@@ -196,6 +196,8 @@ BUILD SUCCESSFUL
 Total time: ....
 ```
 
+After applying the configuration changes using the template, go back into the CC Web UI and refresh the configuration page(s).
+
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
 
 ```bash
@@ -205,14 +207,7 @@ Switched to branch 'stage-08a'
 
 ## Experiment
 
-Configure default Messaging IS_UM_CONNECTION alias with valid UM URL
-
-**REMINDER:**
-
-1. Property names that start with @ need to be quoted.
-2. Property values that numbers, booleans or simple text do not have to be quoted
-
-Add it to the template with parameterized UM server URL and other properties as needed.
+Configure default Messaging IS_UM_CONNECTION alias with valid UM URL. Add it to the template with parameterized UM server URL and other properties as needed.
 
 ```yaml
 integrationServer-${instance.name}:      # runtimeComponentId
@@ -227,14 +222,142 @@ integrationServer-${instance.name}:      # runtimeComponentId
         Provider:
           "@type": UM
           URL: "${is.um.url}"
-          MaxRetryAttempts: 5
-          RetryInterval: 30000
+          MaxRetryAttempts: '5'
+          RetryInterval: '30000'
+          Auth:
+            '@type': none
+
+```
+
+The final template with default Messaging IS_UM_CONNECTION alias with valid UM URL should look like this:
+
+```yaml
+alias: tutorial
+description: How to install and update main products
+version: 0.8
+changes:
+  - 0.1 Initial draft
+  - 0.2 Added input parameters
+  - 0.3 Added local node bootstrap
+  - 0.4 Added products/plugins installation
+  - 0.5 Added fix installation
+  - 0.6 Added main products and fix installation
+  - 0.7 Added licenses and runtime instances
+  - 0.8 Added configurations
+   
+environments:
+  default:
+    install.dir:  ${}                              # SPM installation directory
+    spm.port:     8192                             # SPM connection port
+    spm.alias:    dev${spm.port}                   # SPM alias
+    repo.product: ${}                              # Product repo
+    repo.fix:     ${}                              # Fixes repository
+    spm.fixes:    ALL                              # Default list of fixes to install
+    is.fixes:     ALL                              # Set of IS fixes 
+    um.fixes:     ALL                              # Set of UM fixes 
+    is.license.key: ${}                            # Alias for IS license key
+    um.license.key: ${}                            # Alias for UM license key   
+
+    # configuration
+    is.memory.init: 128
+    is.memory.max:  512
+    um.memory.init: 128
+    um.memory.max:  512
+
+    um.instance.port: 9001
+    is.um.url: "nsp://localhost:${um.instance.port}" # proper UM URL
+
+layers:                                            # LAYERS definition
+  default:                                         # default repos for all layers
+    productRepo: ${repo.product}                   # product repository
+    fixRepo:     ${repo.fix}                       # fix repository
+  management:                                      # management layer with SPMs
+    templates:   [plugins]                         # templates to apply to this layer
+  messaging:
+    templates:   [um]                              # templates to apply to this layer
+  integration:
+    templates:   [is]                              # templates to apply to this layer
+
+templates:                                         # TEMPLATES definition
+  plugins:                                         # template alias
+    products:                                      # product list to install
+      ISspm:                                       # Platform Manager Plug-Ins / IS
+      NUMspm:                                      # Platform Manager Plug-Ins / UM
+    fixes: ${spm.fixes}                            # fixes to install
+  is:                                              # template alias
+    licenses:                                      # copy lincense from the license repository to a template location
+      "IntegrationServer/config/licenseKey.xml": ${is.license.key} 
+    products:                                      # product list to install
+      integrationServer:                           # Integration Server productId
+        inst1:                                     # instance name to create or update
+          primary.port:     5551
+          diagnostic.port:  5552
+          jmx.port:         5553
+          license.file: IntegrationServer/config/licenseKey.xml
+          configuration:
+            OSGI-IS_inst1:
+              COMMON-MEMORY:
+                COMMON-MEMORY:
+                  InitSize: '${is.memory.init}'
+                  MaxSize: '${is.memory.max}'
+            integrationServer-inst1:
+              COMMON-WMMESSAGING:
+                COMMON-WMMESSAGING-IS_UM_CONNECTION:
+                  Messaging:
+                    '@alias': IS_UM_CONNECTION
+                    Description: "Default UM connection"
+                    ClientPrefix: "IS_UM"
+                    ShareClientPrefix: 'false'
+                    Enabled: 'true'
+                    Provider:
+                      '@type': UM
+                      URL: ${is.um.url}
+                      MaxRetryAttempts: '5'
+                      RetryInterval: '30000'
+                      Auth:
+                        '@type': none
+    fixes: ${is.fixes}                             # fixes to install
+  um:                                              # template alias
+    licenses:                                      # copy lincense from the license repository to a template location
+      "UniversalMessaging/server/templates/licence.xml": ${um.license.key}     
+    products:                                      # product list to install
+      NUMRealmServer:                              # Universal Messaging productId
+        inst1:                                     # instance name to create or update
+          instance.port:    ${um.instance.port}
+          instance.ip:      localhost
+          runtimeComponentId: Universal-Messaging-${instance.name}
+          license.file: UniversalMessaging/server/templates/licence.xml
+          configuration:
+            Universal-Messaging-inst1:
+              COMMON-MEMORY:
+                COMMON-MEMORY:
+                  InitSize: '${um.memory.init}'
+                  MaxSize: '${um.memory.max}'
+    fixes: ${um.fixes}                             # fixes to install
+
+nodes:                                             # NODES definition
+ default:                                          # defaults for any environment type
+   default:                                        # default node definition
+     port: ${spm.port}                             # SPM connection HTTP/S port
+     secure: false                                 # do not use SSL port
+     bootstrapInfo:
+       installDir: ${install.dir}                  # installation directory
+       installer:  ${cc.installer}                 # cc installer that can be found in cc_home/profiles/CCE/data/installers     
+
+   ${spm.alias}:                                   # definition for specific nodeAlias
+     host: localhost                               # Use localhost 
+ 
+provision:                                         # PROVISIONing mapping of layers to nodes
+  default:                                         # default environment type
+    management:  ${spm.alias}                      # management layer is single node
+    messaging:   ${spm.alias}                      # messaging layer is single node
+    integration: ${spm.alias}                      # integration layer is single node
 ```
 
 If you have not achieved the goals of this tutorial stage, use the following command to checkout everything that needed to be done so far. Make a note about your modifications of `environment/default/env.properties` because the version that you'll check out will overwrite them.
 
 ```bash
-[user@linuxbox tutorial]$ git checkout stage-08b
+[user@linuxbox tutorial]$ git checkout stage-08b -f
 Switched to branch 'stage-08b'
 ```
 
