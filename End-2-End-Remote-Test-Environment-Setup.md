@@ -6,15 +6,16 @@ Let's test our template on a remote host which will represent our Test environme
 
 We installed Command Central on a local box with access to the Internet for easy access to all required products and fixes.
 
-If the target remote host does not have access to the Internet, but if it has access to the Command Central server, setup mirror product and fix repositories on Command Central server.
+If the target remote host does not have access to the Internet, but it has access to the Command Central server, setup mirror repositories for products and fixes on the Command Central server.
 
-Your Command Central server should already have products-10.1 and fixes-10.1 mirror repositories configured.
+Note: The Command Central server you installed in this tutorial should already have mirror repositories configured for products-10.1 and fixes-10.1.
 
 ## Configure remote hosts access Credentials
 
 To allow remote bootstrap you need to configure a set of credentials:
 
 1. Credentials for remote hosts. This is required.
+
 2. Credentials with a custom strong Administrator password. This is optional but strongly recommended for production environments.
 
 Use Command Central Web UI [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) to add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
