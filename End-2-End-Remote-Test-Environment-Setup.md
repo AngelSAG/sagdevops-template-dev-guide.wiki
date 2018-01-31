@@ -12,13 +12,13 @@ Note: The Command Central server you installed in this tutorial should already h
 
 ## Configure remote hosts access Credentials
 
-To allow remote bootstrap you need to configure a set of credentials:
+To allow remote bootstrap you need to configure a set of:
 
 1. Credentials for remote hosts. This is required.
 
 2. Credentials with a custom strong Administrator password. This is optional but strongly recommended for production environments.
 
-Use Command Central Web UI [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) to add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
+Use Command Central Web UI an open the UI for the CCE instance. Then select Configuration. Here's a shortcut [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) Add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
 
 ## Enable Remote Bootstrap
 
@@ -70,7 +70,7 @@ provision:
     integration: ${spm.alias}                      # integration layer
 ```
 
-The complete template now looks like this:
+The complete template should now look like this:
 
 ```yaml
 alias: tutorial
@@ -187,16 +187,16 @@ templates:                                         # TEMPLATES definition
     fixes: ${um.fixes}                             # fixes to install
 
 nodes:                                             # NODES definition
- default:                                          # defaults for any environment type
-   default:                                        # default node definition
-     port: ${spm.port}                             # SPM connection HTTP/S port
-     secure: ${spm.secure}                         # to enable SSL port
-     credentials: ${spm.credentials}               # SPM Administrator password
-     bootstrapInfo:
-       installDir: ${install.dir}                  # installation directory
-       installer:  ${cc.installer}                 # cc installer that can be found in cc_home/profiles/CCE/data/installers
-   ${spm.alias}:                                   # definition for specific nodeAlias
-     host: localhost                               # Use localhost
+  default:                                          # defaults for any environment type
+    default:                                        # default node definition
+      port: ${spm.port}                             # SPM connection HTTP/S port
+      secure: ${spm.secure}                         # to enable SSL port
+      credentials: ${spm.credentials}               # SPM Administrator password
+      bootstrapInfo:
+        installDir: ${install.dir}                  # installation directory
+        installer:  ${cc.installer}                 # cc installer that can be found in cc_home/profiles/CCE/data/installers
+    ${spm.alias}:                                   # definition for specific nodeAlias
+      host: localhost                               # Use localhost
   
   server:
     ${spm.alias}:                                  # definition for specific nodeAlias
@@ -217,7 +217,8 @@ provision:                                         # PROVISIONing mapping of lay
 
 ## Remote Test Environment Configuration
 
-1. Copy `enviroments/default/env.properties` file into a new `environments/test/env.templates`.
+1. Copy `environments/default/env.properties` file into a new `environments/test/env.templates`.
+
 2. Modify the new file to match your remote machine configuration.
 
 ```bash
@@ -243,7 +244,9 @@ um.memory.init=512
 um.memory.max=512
 ```
 
-> You _may_ simulate remote node setup over SSH if you local Linux or Mac box is SSH enabled. In this case just use set spm.host as your machine hostname, but NOT localhost as it is reserved for local bootstraps.
+Save the changes to template.yaml and the env.properties files in `environments/test.
+
+> You _may_ simulate remote node setup over SSH if your local Linux or Mac box is SSH enabled. In this case just use set spm.host as your machine hostname, but NOT localhost as it is reserved for local bootstraps.
 
 ## Provision Single Host Environment
 
