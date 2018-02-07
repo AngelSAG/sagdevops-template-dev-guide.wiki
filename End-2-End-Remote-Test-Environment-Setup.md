@@ -18,7 +18,7 @@ To allow remote bootstrap you need to configure a set of:
 
 2. Credentials with a custom strong Administrator password. This is optional but strongly recommended for production environments.
 
-Use Command Central Web UI an open the UI for the CCE instance. Then select Configuration. Here's a shortcut [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) Add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
+Use Command Central Web UI and open the UI for the CCE instance. Then select Configuration. Here's a shortcut [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) Add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
 
 ## Enable Remote Bootstrap
 
