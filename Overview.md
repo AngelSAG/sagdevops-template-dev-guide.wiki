@@ -64,4 +64,4 @@ In a web browser open the Command Central Web UI at https://localhost:8091/cce/w
 
 Login in with user Administrator and password manage.
 
-Navigate to the Installations page and Installations tab. You should see an installation calle "Local". This is the connection to the Command Central installation. The "Local" installation has two Instances: CCE and SPM.
+Navigate to the Installations page and Installations tab. You should see an installation called "Local". This is the connection to the Command Central installation. The "Local" installation has two Instances: CCE and SPM.
