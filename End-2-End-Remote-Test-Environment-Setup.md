@@ -20,6 +20,21 @@ To allow remote bootstrap you need to configure a set of:
 
 Use Command Central Web UI and open the UI for the CCE instance. Then select Configuration. Here's a shortcut [Credentials configuration](https://localhost:8091/cce/web/#rtoverview:ALL/local/OSGI-CCE/local-OSGI-CCE-ENGINE/1/COMMON-CREDENTIALS) Add a new `REMOTE` credentials alias of type `username and password` for SSH access of your remote test machines.
 
+## Download bootstrap installers for remote hosts OS and version
+
+The seed installer used to bootstrap Command Central itself is automatically saved in the bootstrap installer list. This enables you to bootstrap remote installations of the _same version and operating system_ as the Command Central server. 
+
+> Download additional Command Central bootstrap installers for your desired version and target OS from the [Software AG Software Download Center on Empower](https://empower.softwareag.com/Products/DownloadProducts/sdc/default.asp) and copy them to `${CCE_HOME}/profiles/CCE/data/installers/` folder.
+
+Make sure that you have a bootstrap installer for your remote OS and target version: 
+
+```bash
+[user@linuxbox tutorial]$ sagcc list provisioning bootstrap installers
+Name                         Version Platform  Size(MB)        
+cc-def-10.1-fix5-lnxamd64.sh    10.1 lnxamd64      1104
+cc-def-9.12-fix17-w64.zip       9.12 w64            675
+```
+
 ## Enable Remote Bootstrap
 
 > Command Central requires SSH access to the remote hosts to allow the remote bootstrap process.
