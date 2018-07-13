@@ -8,7 +8,7 @@ Let's add two more layers of products and fixes.
 2. Add `messaging` and `integration` layers using `um` and `is` templates respectively
 3. Add Integration Server and Universal Messaging product IDs to the templates' `products:` list. 
 
-> To find out product IDs, open Command Central Web UI and select Repositories. On the Products tab, select the repository you will be using (e.g. products-10.1). Make sure you also select the OS you are using from the drop-down list. For example, the ID for IS is integrationServer and the ID for UM is NUMRealmServer. 
+> To find out product IDs, open Command Central Web UI and select Repositories. On the Products tab, select the repository you will be using (e.g. products-10.1). Select the OS you are using from the drop-down list and check 'Show ID column' using the gear menu. For example, the ID for IS is `integrationServer` and the ID for UM is `NUMRealmServer`. 
 
 You can also use these commands to find out the IDs:
 ```bash
