@@ -79,7 +79,7 @@ description: Hello Command Central DevOps World!!!
 
 Save your changes.
 
-Run `ant up log`
+Run `ant templates up log -Dtemplates=tutorial`
 
 ## Basic YAML Rules
 
