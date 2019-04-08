@@ -18,10 +18,10 @@ Save the changes you made to template.yaml
 
 > See complete template DSL (Domain Specific Language) documentation [here](https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/SysReqs_Installation_and_Upgrade/compendium/index.html#page/install-upgrade-webhelp%2Fref_dsl_template_definition.html%23)
 
-Apply the template by running the `ant up` command:
+Import project 'templates' by running the `ant templates` command:
 
 ```bash
-[user@linuxbox tutorial]$ ant up
+[user@linuxbox tutorial]$ ant templates
  
 ...
  
@@ -30,7 +30,21 @@ BUILD SUCCESSFUL
 Total time: N seconds
 ```
 
-The `ant up` command builds the template archive `build/templates/tutorial.zip`, then imports it into Command Central, overwriting any previous version of the template, validates input parameters and then starts the template application job. Then it monitors the execution of the created job and reports its status as the jobs runs. If the template job fails, the command fails with Build Failed error message, otherwise `BUILD SUCCESSFUL` message is displayed.
+The `ant templates` command builds the template archive `build/templates/tutorial.zip`, then imports it into Command Central, overwriting any previous version of the template.
+
+Apply the template by running the `ant up` command:
+
+```bash
+[user@linuxbox tutorial]$ ant up -Dtemplates=tutorial
+ 
+...
+ 
+BUILD SUCCESSFUL
+ 
+Total time: N seconds
+```
+
+The `ant up` command validates input parameters and then starts the template application job. Then it monitors the execution of the created job and reports its status as the jobs runs. If the template job fails, the command fails with Build Failed error message, otherwise `BUILD SUCCESSFUL` message is displayed.
 
 You can check Command Central default log by running `ant log` command
 
